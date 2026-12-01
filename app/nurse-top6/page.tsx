@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { NURSE_SENKA_A8, facilities, jobTypeLabel, sites, type Site } from "./data";
 import { details, type Detail } from "./details";
 import { Avatar, ContactIcons, FacilityIcon, MarkIcon, Medal, NurseFigure, Pace, Stars } from "./icons";
+import SingleMetaPixel from "@/components/analytics/SingleMetaPixel";
+import { RANKING_PIXEL_ID } from "@/config/nurse-ranking";
 import "./n6.css";
 
 /**
@@ -14,10 +16,13 @@ const TITLE = "看護師 週休3日の求人 おすすめランキング｜厳�
 const DESCRIPTION =
   "週休3日・年収500万円以上の求人を探す看護師さんへ。ナース専科 転職・看護師ワーカー・看護roo!転職など、看護師転職サイト厳選6社を求人数・対応エリア・サポートで比較します。";
 
+// 公開URLは www.tenshoku-gpt.com のトップ（www 側の vercel.json で / をこのページへリライト）
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.tenshoku-gpt.com"),
+  alternates: { canonical: "https://www.tenshoku-gpt.com/" },
   title: TITLE,
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, images: ["/images/nurse-ranking/hero-shukyu3.jpg"], type: "website", locale: "ja_JP" },
+  openGraph: { title: TITLE, description: DESCRIPTION, images: ["/images/nurse-ranking/hero-shukyu3.jpg"], type: "website", url: "https://www.tenshoku-gpt.com/", locale: "ja_JP" },
 };
 
 const siteById = (id: string) => sites.find((s) => s.id === id)!;
@@ -299,6 +304,8 @@ export default function NurseTop6Page() {
 
   return (
     <div className="n6">
+      {/* www.tenshoku-gpt.com の全ページ共通 Pixel 1263924312012938 */}
+      <SingleMetaPixel id={RANKING_PIXEL_ID} />
       <header className="n6-header">
         <span className="n6-header__brand">
           <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
