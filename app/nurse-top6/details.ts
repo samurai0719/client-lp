@@ -18,7 +18,7 @@ export const details: Detail[] = [
   {
     rank: 1,
     title: "ナース専科 転職",
-    catch: "累計登録者100万人超えの人気の転職サービス",
+    catch: "累計登録者100万人超えの|人気の転職サービス",
     banner: {
       src: "/images/nurse-ranking/banner-nurse-senka.png",
       width: 600,
@@ -59,7 +59,7 @@ export const details: Detail[] = [
   {
     rank: 2,
     title: "看護師 ワーカー",
-    catch: "年間1万人が利用する転職サービス",
+    catch: "年間1万人が利用する|転職サービス",
     banner: {
       src: "/images/nurse-ranking/banner-nurse-worker.png",
       width: 300,
@@ -99,7 +99,7 @@ export const details: Detail[] = [
   {
     rank: 3,
     title: "看護roo!転職",
-    catch: "求人数約20万件の大規模転職サービス",
+    catch: "求人数約20万件の|大規模転職サービス",
     banner: {
       src: "/images/nurse-ranking/banner-kango-roo.webp",
       width: 600,

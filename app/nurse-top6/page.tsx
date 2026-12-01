@@ -236,6 +236,25 @@ const RECOMMEND = [
   },
 ];
 
+/** 日本語の見出しを語のまとまりごとに折り返さないよう分ける（文言は変えない） */
+function Phrases({ text }: { text: string }) {
+  const kana = /^[\u3040-\u309f\u30fc！？、。!?）」]/;
+  const kanji = /^[\u4e00-\u9fff]+$/;
+  const chunks: string[] = [];
+  let prev = "";
+  for (const { segment } of new Intl.Segmenter("ja", { granularity: "word" }).segment(text)) {
+    const split = chunks.length > 0 && !kana.test(segment) && (kana.test(prev.slice(-1)) || (kanji.test(prev) && prev.length >= 2 && kanji.test(segment[0])));
+    if (split || chunks.length === 0) chunks.push(segment);
+    else chunks[chunks.length - 1] += segment;
+    prev = segment;
+  }
+  return chunks.map((c, i) => (
+    <span key={i} className="n6-nw">
+      {c}
+    </span>
+  ));
+}
+
 function DetailCard({ d }: { d: Detail }) {
   const s = sites.find((x) => x.rank === d.rank)!;
   return (
@@ -255,7 +274,11 @@ function DetailCard({ d }: { d: Detail }) {
           </span>
         </div>
       </header>
-      <p className="n6-detail__catch">{d.catch}</p>
+      <p className="n6-detail__catch">
+        {d.catch.split("|").map((t) => (
+          <span key={t} className="n6-nw">{t}</span>
+        ))}
+      </p>
       <a href={s.href} target="_blank" rel="noopener sponsored" className="n6-detail__banner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={d.banner.src} width={d.banner.width} height={d.banner.height} alt={d.banner.alt} loading="lazy" />
@@ -284,7 +307,9 @@ function DetailCard({ d }: { d: Detail }) {
             <div>
               <p className="n6-reviews__head">
                 <b>{r.who}</b>
-                <em>{r.title}</em>
+                <em>
+                  <Phrases text={r.title} />
+                </em>
               </p>
               <p>{r.text}</p>
             </div>
