@@ -16,7 +16,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { normalizePhone } from "../utils/format";
-import { DEFAULT_CRM_COMPANY } from "./company";
+import { DEFAULT_CRM_COMPANY, type CrmCompany } from "./company";
 
 // 日本の電話番号は10〜11桁。これ未満は照合に使わない（誤結合防止）
 const MIN_MATCHABLE_DIGITS = 10;
@@ -29,6 +29,8 @@ export type CustomerInput = {
   prefecture?: string | null;
   city?: string | null;
   address?: string | null;
+  /** どの会社の顧客として照合・作成するか（省略時は LP の問い合わせ先＝高長建設） */
+  company?: CrmCompany;
 };
 
 export type FindOrCreateCustomerResult =
@@ -44,13 +46,14 @@ export type FindOrCreateCustomerResult =
 
 async function findMatchableCustomer(
   db: SupabaseClient,
-  phoneNormalized: string
+  phoneNormalized: string,
+  company: CrmCompany
 ): Promise<{ id: string; name: string | null; email: string | null } | null> {
   const { data } = await db
     .from("customers")
     .select("id, name, email")
-    // LP の問い合わせは高長建設の顧客とだけ照合する（イレブンの顧客に結合しない）
-    .eq("company", DEFAULT_CRM_COMPANY)
+    // 問い合わせ先の会社の顧客とだけ照合する（他社の顧客に結合しない）
+    .eq("company", company)
     .eq("phone_normalized", phoneNormalized)
     .is("deleted_at", null)
     .order("created_at", { ascending: true })
@@ -62,11 +65,12 @@ export async function findOrCreateCustomer(
   db: SupabaseClient,
   input: CustomerInput
 ): Promise<FindOrCreateCustomerResult> {
+  const company = input.company ?? DEFAULT_CRM_COMPANY;
   const phoneNormalized = normalizePhone(input.phone);
   const canMatch = phoneNormalized.length >= MIN_MATCHABLE_DIGITS;
 
   if (canMatch) {
-    const existing = await findMatchableCustomer(db, phoneNormalized);
+    const existing = await findMatchableCustomer(db, phoneNormalized, company);
     if (existing) {
       // 最新の入力を顧客情報へ反映する。ただし空の値で消すことはしない。
       // 名前が変わる場合、以前の名前は呼び出し側が nameMismatchNote でリードに記録する。
@@ -89,6 +93,7 @@ export async function findOrCreateCustomer(
   const { data: created, error } = await db
     .from("customers")
     .insert({
+      company,
       name: input.name.trim(),
       phone: input.phone.trim(),
       phone_normalized: phoneNormalized,
@@ -107,7 +112,7 @@ export async function findOrCreateCustomer(
 
   // ユニーク制約違反（並行リクエストが先に作成した）場合は既存を拾い直す
   if (canMatch) {
-    const raced = await findMatchableCustomer(db, phoneNormalized);
+    const raced = await findMatchableCustomer(db, phoneNormalized, company);
     if (raced) {
       return { ok: true, customerId: raced.id, matchedExisting: true, existingName: raced.name ?? null };
     }
