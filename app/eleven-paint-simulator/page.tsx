@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import GaihekiColorSimulator from "@/app/gaiheki/components/GaihekiColorSimulator";
+import SingleMetaPixel from "@/components/analytics/SingleMetaPixel";
+import { ELEVEN_META_PIXEL_ID } from "@/components/analytics/elevenPixel";
 
 /**
  * 外壁・屋根の塗装AIシミュレーション（シミュレーションのみの単独ページ）
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
 export default function ElevenPaintSimulatorPage() {
   return (
     <main className="min-h-screen" style={{ background: "#f8fafc" }}>
+      <SingleMetaPixel id={ELEVEN_META_PIXEL_ID} />
       <GaihekiColorSimulator />
     </main>
   );

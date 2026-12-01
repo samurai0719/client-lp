@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ExteriorSimulatorSection from "@/components/gaikou/ExteriorSimulatorSection";
+import SingleMetaPixel from "@/components/analytics/SingleMetaPixel";
+import { ELEVEN_META_PIXEL_ID } from "@/components/analytics/elevenPixel";
 import "@/app/gaikou/gaikou.css";
 
 /**
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 export default function ElevenSimulatorPage() {
   return (
     <div className="gaikou-lp">
+      <SingleMetaPixel id={ELEVEN_META_PIXEL_ID} />
       <ExteriorSimulatorSection />
     </div>
   );

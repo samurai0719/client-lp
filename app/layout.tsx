@@ -49,6 +49,8 @@ export default function RootLayout({
           if(p==='/levwell-popup'||p.indexOf('/levwell-popup/')===0)seeker=true;
           // www.tenshoku-gpt.com（看護師転職 比較ナビ）は全ページ Pixel 1263924312012938 だけ（各ページの SingleMetaPixel で読み込む）
           if(h==='www.tenshoku-gpt.com'||h==='tenshoku-gpt.com')seeker=true;
+          // 株式会社イレブンのAIシミュレーター（外構・塗装）は専用Pixel（components/analytics/elevenPixel.ts）だけ
+          if(h==='eleven-simulator.vercel.app'||h==='eleven-paint-simulator.vercel.app'||p==='/eleven-simulator'||p==='/eleven-paint-simulator')seeker=true;
           if(!seeker){
           !function(f,b,e,v,n,t,s)
           {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
