@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { NURSE_SENKA_A8, facilities, jobTypeLabel, sites, type Site } from "./data";
 import { details, type Detail } from "./details";
@@ -28,17 +29,24 @@ export const metadata: Metadata = {
 const siteById = (id: string) => sites.find((s) => s.id === id)!;
 
 /** [[赤字]] と {{青字}} を強調表示に変える */
-function Rich({ text }: { text: string }) {
+function Rich({ text, phrase = false }: { text: string; phrase?: boolean }) {
   const parts = text.split(/(\[\[.*?\]\]|\{\{.*?\}\})/g).filter(Boolean);
+  const body = (s: string) => (phrase ? <Phrases text={s} /> : s);
   return (
     <>
       {parts.map((p, i) =>
         p.startsWith("[[") ? (
-          <em key={i} className="n6-red">{p.slice(2, -2)}</em>
+          <Fragment key={i}>
+            {phrase && i > 0 && <wbr />}
+            <em className="n6-red">{body(p.slice(2, -2))}</em>
+          </Fragment>
         ) : p.startsWith("{{") ? (
-          <em key={i} className="n6-blue">{p.slice(2, -2)}</em>
+          <Fragment key={i}>
+            {phrase && i > 0 && <wbr />}
+            <em className="n6-blue">{body(p.slice(2, -2))}</em>
+          </Fragment>
         ) : (
-          <span key={i}>{p}</span>
+          <span key={i}>{body(p)}</span>
         ),
       )}
     </>
@@ -249,9 +257,10 @@ function Phrases({ text }: { text: string }) {
     prev = segment;
   }
   return chunks.map((c, i) => (
-    <span key={i} className="n6-nw">
+    <Fragment key={i}>
+      {i > 0 && <wbr />}
       {c}
-    </span>
+    </Fragment>
   ));
 }
 
@@ -287,8 +296,8 @@ function DetailCard({ d }: { d: Detail }) {
         <h4>特徴</h4>
         <ul>
           {d.features.map((f) => (
-            <li key={f}>
-              <Rich text={f} />
+            <li key={f} className="n6-kp">
+              <Rich text={f} phrase />
             </li>
           ))}
         </ul>
@@ -303,16 +312,16 @@ function DetailCard({ d }: { d: Detail }) {
       <ul className="n6-reviews">
         {d.reviews.map((r) => (
           <li key={r.title}>
-            <Avatar tone={r.tone === "pink" ? "pink" : "green"} />
-            <div>
+            <div className="n6-reviews__top">
+              <Avatar tone={r.tone === "pink" ? "pink" : "green"} />
               <p className="n6-reviews__head">
                 <b>{r.who}</b>
-                <em>
+                <em className="n6-kp">
                   <Phrases text={r.title} />
                 </em>
               </p>
-              <p>{r.text}</p>
             </div>
+            <p>{r.text}</p>
           </li>
         ))}
       </ul>
