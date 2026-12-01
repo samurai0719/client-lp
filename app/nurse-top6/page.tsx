@@ -410,7 +410,9 @@ export default function NurseTop6Page() {
                 <p className={`n6-sub__lead n6-sub__lead--${tone}`}>{lead}</p>
                 <div className="n6-sub__body">
                   <Logo site={s} />
-                  <p>{text}</p>
+                  <p className="n6-kp">
+                    <Phrases text={text} />
+                  </p>
                   <a href={s.href} target="_blank" rel="noopener sponsored" className="n6-sub__btn">
                     求人を見る
                   </a>
