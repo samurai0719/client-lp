@@ -302,3 +302,15 @@ html:has(.n6), body:has(.n6) { background: #ece7e4; }
 .n6-more summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .n6-more[open] summary { display: none; }
 .n6-more .n6-reviews { margin-top: 0; }
+
+/* 比較表の「公式サイト」：縦書きをやめて横2行のボタンに */
+.n6-table th:first-child { width: 31%; }
+.n6-table th:last-child { width: 13%; }
+.n6-off { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 92%; padding: 8px 0 6px; writing-mode: horizontal-tb; letter-spacing: 0; line-height: 1.25; font-size: clamp(10px, 2.9vw, 13px); border-radius: 8px; box-shadow: 0 3px 0 var(--cta-d), 0 6px 12px rgba(196, 95, 5, .3); }
+.n6-off span { display: block; white-space: nowrap; }
+.n6-off i { font-style: normal; font-size: 1.2em; line-height: 1; }
+
+/* CTAの影を強めて浮かせる */
+.n6-cta, .n6-first__cta, .n6-last__cta { box-shadow: 0 5px 0 var(--cta-d), 0 14px 28px rgba(196, 95, 5, .32), 0 4px 10px rgba(0, 0, 0, .12); }
+.n6-sub__btn { box-shadow: 0 4px 12px rgba(196, 95, 5, .18); }
+.n6-index__btn { box-shadow: 0 3px 8px rgba(0, 0, 0, .18); }

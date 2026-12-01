@@ -96,7 +96,9 @@ function OfficialCell({ s }: { s: Site }) {
   return (
     <td className="n6-offcell">
       <a href={s.href} target="_blank" rel="noopener sponsored" className="n6-off">
-        公式サイト
+        <span>公式</span>
+        <span>サイト</span>
+        <i aria-hidden="true">›</i>
       </a>
     </td>
   );
