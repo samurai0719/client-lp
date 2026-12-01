@@ -10,7 +10,7 @@ import "./n6.css";
 /**
  * 週休3日 看護師転職サイト 6社ランキング（/nurse-top6）
  * 元サイト（ナース専科 転職が1位）のスクリーンショットをもとに作り直したページ。
- * 構成：ヘッダー → FV画像（厳選6社）→ TOP3 → 6社比較表（3タブ）→ こんな方におすすめ → 1〜3位の詳細 → まとめ → フッター
+ * 構成：ヘッダー → FV画像（厳選6社）→ 6社比較表（3タブ）＋人気ランキング一覧 → TOP3 → こんな方におすすめ → 1〜3位の詳細 → まとめ → フッター
  */
 
 const TITLE = "看護師 週休3日の求人 おすすめランキング｜厳選6社を比較｜看護師転職応援ナビ";
@@ -62,7 +62,11 @@ function Logo({ site, className = "" }: { site: Site; className?: string }) {
 function Cta({ href, lines, bubble = "週休3日の求人はコチラから！" }: { href: string; lines: string[]; bubble?: string }) {
   return (
     <div className="n6-ctawrap">
-      <span className="n6-bubble">{bubble}</span>
+      <span className="n6-bubble">
+        <span aria-hidden="true">＼</span>
+        {bubble}
+        <span aria-hidden="true">／</span>
+      </span>
       <a href={href} target="_blank" rel="noopener sponsored" className="n6-cta">
         <span>
           {lines.map((l) => (
@@ -95,6 +99,38 @@ function OfficialCell({ s }: { s: Site }) {
         公式サイト
       </a>
     </td>
+  );
+}
+
+function RankIndex() {
+  return (
+    <div className="n6-index">
+      <h2 className="n6-index__title">看護師転職サイト 人気ランキング</h2>
+      <ol>
+        {sites.map((s) => {
+          const hasDetail = details.some((d) => d.rank === s.rank);
+          return (
+            <li key={s.id} className={s.rank === 1 ? "is-top" : undefined}>
+              <Medal rank={s.rank} size={30} />
+              <span className="n6-index__name">{s.name}</span>
+              <span className="n6-index__score">
+                <i aria-hidden="true">★</i>
+                {s.rating.toFixed(1)}
+              </span>
+              {hasDetail ? (
+                <a href={`#rank-${s.rank}`} className="n6-index__btn">
+                  詳細<span aria-hidden="true">▾</span>
+                </a>
+              ) : (
+                <a href={s.href} target="_blank" rel="noopener sponsored" className="n6-index__btn n6-index__btn--out">
+                  公式<span aria-hidden="true">›</span>
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
@@ -264,6 +300,23 @@ function Phrases({ text }: { text: string }) {
   ));
 }
 
+function Review({ r }: { r: Detail["reviews"][number] }) {
+  return (
+    <li>
+      <div className="n6-reviews__top">
+        <Avatar tone={r.tone === "pink" ? "pink" : "green"} />
+        <p className="n6-reviews__head">
+          <b>{r.who}</b>
+          <em className="n6-kp">
+            <Phrases text={r.title} />
+          </em>
+        </p>
+      </div>
+      <p>{r.text}</p>
+    </li>
+  );
+}
+
 function DetailCard({ d }: { d: Detail }) {
   const s = sites.find((x) => x.rank === d.rank)!;
   return (
@@ -292,8 +345,35 @@ function DetailCard({ d }: { d: Detail }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={d.banner.src} width={d.banner.width} height={d.banner.height} alt={d.banner.alt} loading="lazy" />
       </a>
+      <dl className="n6-spec">
+        <div>
+          <dt>求人数</dt>
+          <dd>
+            <MarkIcon mark={s.jobs.mark} />
+            <span>
+              {s.jobs.text.split(/(?<=件)/).map((x) => (
+                <span key={x} className="n6-nw">{x}</span>
+              ))}
+            </span>
+          </dd>
+        </div>
+        <div>
+          <dt>転職時期</dt>
+          <dd>
+            <Pace fast={s.period.fast} />
+            <span>{s.period.text}</span>
+          </dd>
+        </div>
+        <div>
+          <dt>対応エリア</dt>
+          <dd>
+            <MarkIcon mark={s.area} />
+            <span>全国</span>
+          </dd>
+        </div>
+      </dl>
       <div className="n6-feat">
-        <h4>特徴</h4>
+        <h4>{s.name}の特徴</h4>
         <ul>
           {d.features.map((f) => (
             <li key={f} className="n6-kp">
@@ -309,22 +389,16 @@ function DetailCard({ d }: { d: Detail }) {
           <Rich text={d.commentary} />
         </p>
       </div>
-      <ul className="n6-reviews">
-        {d.reviews.map((r) => (
-          <li key={r.title}>
-            <div className="n6-reviews__top">
-              <Avatar tone={r.tone === "pink" ? "pink" : "green"} />
-              <p className="n6-reviews__head">
-                <b>{r.who}</b>
-                <em className="n6-kp">
-                  <Phrases text={r.title} />
-                </em>
-              </p>
-            </div>
-            <p>{r.text}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="n6-revbox">
+        <h4 className="n6-revbox__title">{s.name}の口コミ</h4>
+        <ul className="n6-reviews">{d.reviews.slice(0, 2).map((r) => <Review key={r.title} r={r} />)}</ul>
+        {d.reviews.length > 2 && (
+          <details className="n6-more">
+            <summary>すべての口コミを見る</summary>
+            <ul className="n6-reviews">{d.reviews.slice(2).map((r) => <Review key={r.title} r={r} />)}</ul>
+          </details>
+        )}
+      </div>
       <Cta href={s.href} lines={d.cta} />
       <p className="n6-note">※口コミはみん評から一部抜粋で年齢はイメージです。</p>
     </article>
@@ -363,6 +437,17 @@ export default function NurseTop6Page() {
           fetchPriority="high"
         />
 
+
+        <section className="n6-compare" aria-labelledby="n6-compare-title">
+          <h2 id="n6-compare-title" className="n6-compare__title">
+            看護師転職サイト
+            <br />
+            <b>厳選6社</b>比較表
+          </h2>
+          <CompareTable />
+          <RankIndex />
+        </section>
+
         {/* TOP3 */}
         <section className="n6-top3">
           <h2 className="n6-top3__title">
@@ -376,7 +461,9 @@ export default function NurseTop6Page() {
 
           <div className="n6-first">
             <Medal rank={1} size={52} />
-            <p className="n6-first__lead">週休3日、年収500万円以上の求人なら！</p>
+            <p className="n6-first__lead n6-kp">
+              <Phrases text="週休3日、年収500万円以上の求人なら！" />
+            </p>
             <div className="n6-first__body">
               <div className="n6-first__name">
                 <Logo site={senka} />
@@ -420,10 +507,6 @@ export default function NurseTop6Page() {
               </div>
             ))}
           </div>
-        </section>
-
-        <section className="n6-compare" aria-label="看護師転職サイト6社の比較表">
-          <CompareTable />
         </section>
 
         {/* こんな方におすすめ */}
