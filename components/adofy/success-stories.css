@@ -1,0 +1,414 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   集客実績（SUCCESS STORIES）— SuccessStoriesSection.tsx 専用
+   既存の adf- 変数（色・余白・モーション）だけを使う。グラデーションは使わない。
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.adf-ss__br { display: none; }
+@media (min-width: 768px) { .adf-ss__br { display: inline; } }
+
+/* ── 上部の大きな数値 ─────────────────────────────────────── */
+.adf-ss__stats {
+  background: var(--adf-navy-950);
+  color: var(--adf-text-inv);
+  border-radius: var(--adf-radius-lg);
+  padding: 8px 24px;
+  margin-bottom: 40px;
+}
+.adf-ss__stats-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+.adf-ss__stat {
+  padding: 26px 0;
+  text-align: center;
+  border-top: 1px solid var(--adf-line-dark);
+}
+.adf-ss__stat:first-child { border-top: 0; }
+.adf-ss__stat-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--adf-text-inv-mute);
+}
+.adf-ss__stat-num {
+  margin: 6px 0 0;
+  font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(56px, 17vw, 76px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.adf-ss__stat-num small {
+  margin-left: 4px;
+  font-size: 0.36em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--adf-accent-hi);
+}
+.adf-ss__stat-mark {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--adf-text-inv-mute);
+  vertical-align: super;
+  letter-spacing: 0;
+}
+
+@media (min-width: 768px) {
+  .adf-ss__stats { padding: 12px 16px; margin-bottom: 56px; }
+  .adf-ss__stats-list { grid-template-columns: repeat(3, 1fr); }
+  .adf-ss__stat { border-top: 0; border-left: 1px solid var(--adf-line-dark); padding: 34px 12px; }
+  .adf-ss__stat:first-child { border-left: 0; }
+  .adf-ss__stat-num { font-size: clamp(54px, 6.4vw, 80px); }
+}
+
+/* ── 実績カード ───────────────────────────────────────────── */
+.adf-ss__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .adf-ss__grid { max-width: 640px; margin-inline: auto; }
+}
+@media (min-width: 1024px) {
+  .adf-ss__grid { grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+}
+
+.adf-ss__card {
+  --ss-tone: var(--adf-navy-600);
+  display: flex;
+  flex-direction: column;
+  background: var(--adf-paper);
+  border: 1px solid var(--adf-line);
+  border-top: 3px solid var(--ss-tone);
+  border-radius: var(--adf-radius-lg);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(7, 26, 48, 0.04), 0 12px 32px -18px rgba(7, 26, 48, 0.22);
+}
+.adf-ss__card.is-painting { --ss-tone: var(--adf-accent); }
+
+.adf-ss__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px 0;
+}
+.adf-ss__case {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--adf-text-mute);
+}
+.adf-ss__industry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ss-tone);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 12px;
+  line-height: 1.5;
+}
+.adf-ss__card.is-painting .adf-ss__industry { color: var(--adf-accent-deep); }
+
+/* 制作物のモックアップ（PC＋スマートフォン） */
+.adf-ss__mock {
+  position: relative;
+  margin: 16px 22px 0;
+  aspect-ratio: 16 / 11;
+  background: var(--adf-paper-3);
+  border-radius: var(--adf-radius);
+  overflow: hidden;
+}
+.adf-ss__pc {
+  position: absolute;
+  left: 7%;
+  top: 12%;
+  width: 78%;
+  background: #fff;
+  border: 1px solid #c9d4e2;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px -12px rgba(7, 26, 48, 0.4);
+}
+.adf-ss__pc-bar {
+  display: flex;
+  gap: 4px;
+  padding: 5px 7px;
+  background: #eef2f7;
+  border-bottom: 1px solid #d8e2ee;
+}
+.adf-ss__pc-bar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c3cedb;
+}
+.adf-ss__pc img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 900;
+  object-fit: cover;
+}
+.adf-ss__sp {
+  position: absolute;
+  right: 6%;
+  bottom: -14%;
+  width: 25%;
+  aspect-ratio: 560 / 1212;
+  padding: 4px;
+  background: #0b1220;
+  border-radius: 14px;
+  box-shadow: 0 14px 28px -12px rgba(7, 26, 48, 0.55);
+}
+.adf-ss__sp img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+}
+
+/* 画像が無い企業：業種名だけの落ち着いたパネル */
+.adf-ss__plain {
+  display: grid;
+  place-items: center;
+  margin: 16px 22px 0;
+  aspect-ratio: 16 / 11;
+  background: var(--adf-paper-3);
+  border-radius: var(--adf-radius);
+  border: 1px solid var(--adf-line);
+}
+.adf-ss__plain span {
+  font-size: clamp(26px, 7vw, 34px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--adf-navy-800);
+}
+.adf-ss__card.is-painting .adf-ss__plain span { color: var(--adf-accent-deep); }
+
+.adf-ss__card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 22px 26px;
+}
+.adf-ss__company {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--adf-text);
+  line-height: 1.5;
+}
+.adf-ss__company span { margin-left: 2px; font-size: 14px; font-weight: 700; }
+.adf-ss__meta {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--adf-text-mute);
+}
+
+/* 企業ごとの実績数値（いちばん目立たせる） */
+.adf-ss__metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 16px 0 0;
+  border-top: 1px solid var(--adf-line);
+}
+.adf-ss__metric {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--adf-line);
+}
+.adf-ss__metric-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--adf-text-mute);
+}
+.adf-ss__metric-num {
+  margin: 0;
+  font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(44px, 13vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--adf-navy-900);
+  font-variant-numeric: tabular-nums;
+}
+.adf-ss__card.is-painting .adf-ss__metric-num { color: var(--adf-navy-900); }
+.adf-ss__metric-num small {
+  margin-left: 3px;
+  font-size: 0.4em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--ss-tone);
+}
+/* 数値が複数ある企業は、2つ目以降を少し小さく */
+.adf-ss__metrics[data-count="3"] .adf-ss__metric + .adf-ss__metric .adf-ss__metric-num {
+  font-size: clamp(30px, 8.6vw, 36px);
+}
+
+.adf-ss__title {
+  margin: 20px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.65;
+  color: var(--adf-text);
+}
+.adf-ss__fact {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--adf-text);
+}
+.adf-ss__fact span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--adf-text-mute);
+}
+.adf-ss__measures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.adf-ss__measures li {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--adf-navy-700);
+  background: var(--adf-paper-2);
+  border: 1px solid var(--adf-line);
+  border-radius: var(--adf-radius);
+  padding: 3px 9px;
+  line-height: 1.6;
+}
+.adf-ss__text {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--adf-text-mute);
+}
+.adf-ss__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: auto 0 0;
+  padding-top: 18px;
+}
+.adf-ss__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--adf-navy-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.adf-ss__links a:hover { color: var(--adf-accent-deep); }
+
+@media (min-width: 1024px) {
+  .adf-ss__metric-num { font-size: 52px; }
+  .adf-ss__metrics[data-count="3"] .adf-ss__metric + .adf-ss__metric .adf-ss__metric-num { font-size: 30px; }
+  .adf-ss__plain span { font-size: 30px; }
+}
+
+/* ── 注記 ─────────────────────────────────────────────────── */
+.adf-ss__notes {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.adf-ss__notes li {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--adf-text-mute);
+  padding-left: 2.6em;
+  text-indent: -2.6em;
+}
+.adf-ss__notes li span { display: inline-block; min-width: 2.6em; text-indent: 0; }
+
+/* ── 実績紹介のあとの訴求 ─────────────────────────────────── */
+.adf-ss__closing {
+  margin-top: 56px;
+  background: var(--adf-navy-950);
+  color: var(--adf-text-inv);
+  border-radius: var(--adf-radius-lg);
+  padding: 40px 24px;
+  text-align: center;
+}
+.adf-ss__closing-title {
+  margin: 0;
+  font-size: clamp(22px, 5.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.5;
+  color: #fff;
+}
+.adf-ss__closing-body {
+  max-width: 40em;
+  margin: 22px auto 0;
+}
+.adf-ss__closing-body p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--adf-text-inv-mute);
+}
+.adf-ss__closing-body .adf-ss__closing-limited {
+  margin: 22px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--adf-line-dark);
+  color: #fff;
+  font-weight: 700;
+}
+.adf-ss__closing-limited > span { display: block; }
+.adf-ss__closing-limited > span:first-child { color: var(--adf-accent-hi); font-size: 17px; }
+.adf-ss__closing-cta {
+  max-width: 520px;
+  margin: 28px auto 0;
+}
+.adf-ss__closing-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+@media (min-width: 768px) {
+  .adf-ss__closing { margin-top: 72px; padding: 64px 48px; }
+  .adf-ss__closing-body p { font-size: 16px; }
+}
+
+/* 見出しの最後の1〜2文字だけが次の行に落ちないように */
+.adf-ss__title,
+.adf-ss__closing-title { text-wrap: pretty; }
+
+/* スマホでCTAの文言が2行に折れないように */
+.adf-ss__closing-cta .adf-cta__label { white-space: nowrap; }
+@media (max-width: 420px) {
+  .adf-ss__closing-cta .adf-cta { padding-inline: 18px; gap: 8px; }
+  .adf-ss__closing-cta .adf-cta__label { font-size: 15px; }
+}
+
+/* マーケティング支援LPのヘッダーCTA（スマホでは文言が長いので小さく） */
+.adf-mk__head-cta { width: auto; }
+@media (max-width: 520px) {
+  .adf-mk__head-cta { padding: 8px 12px; min-height: 40px; }
+  .adf-mk__head-cta .adf-cta__label { font-size: 12px; white-space: nowrap; }
+}

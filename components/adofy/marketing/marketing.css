@@ -1,0 +1,317 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   建設業特化型マーケティング支援LP（/adofy-marketing）専用
+   adofy.css の変数・共通パーツに合わせる。グラデーションは使わない。
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.mk-br-sp { display: inline; }
+.mk-br-pc { display: none; }
+@media (min-width: 768px) {
+  .mk-br-sp { display: none; }
+  .mk-br-pc { display: inline; }
+}
+
+/* ── 写真＋本文の2カラム ─────────────────────────────────── */
+.mk-split {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+.mk-split__photo {
+  border-radius: var(--adf-radius-lg);
+  overflow: hidden;
+  box-shadow: 0 18px 40px -24px rgba(7, 26, 48, 0.45);
+}
+.mk-split__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mk-problems .mk-split__photo { aspect-ratio: 4 / 3; }
+.mk-problems .mk-split__photo img { object-position: 30% center; }
+.mk-split__photo--wide { aspect-ratio: 941 / 610; }
+.mk-split .adf-head { margin-bottom: 28px; }
+
+@media (min-width: 1024px) {
+  .mk-split { grid-template-columns: 5fr 7fr; gap: 64px; }
+  .mk-split--rev { grid-template-columns: 7fr 6fr; }
+  .mk-split--rev .mk-split__photo { order: 2; }
+  .mk-problems .mk-split__photo { aspect-ratio: 4 / 5; }
+}
+
+/* ── お悩み ─────────────────────────────────────────────── */
+.mk-problems__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.mk-problems__item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: var(--adf-paper-2);
+  border: 1px solid var(--adf-line);
+  border-radius: var(--adf-radius);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--adf-text);
+}
+.mk-problems__check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--adf-navy-800);
+  color: #fff;
+}
+.mk-problems__answer p {
+  margin: 24px 0 0;
+  font-size: clamp(19px, 4.8vw, 24px);
+  font-weight: 800;
+  line-height: 1.6;
+  color: var(--adf-text);
+}
+.mk-problems__answer strong {
+  color: var(--adf-accent-deep);
+  border-bottom: 3px solid var(--adf-accent);
+}
+
+/* ── サービス概要 ───────────────────────────────────────── */
+.mk-services__wrap {
+  display: grid;
+  gap: 32px;
+}
+.mk-services__photo {
+  border-radius: var(--adf-radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.mk-services__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mk-services__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--adf-line-dark);
+}
+.mk-services__item {
+  display: flex;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--adf-line-dark);
+}
+.mk-services__no {
+  flex: none;
+  font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--adf-accent-hi);
+  padding-top: 3px;
+}
+.mk-services__item h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.5;
+}
+.mk-services__item p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+@media (min-width: 1024px) {
+  .mk-services__wrap { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .mk-services__photo { position: sticky; top: calc(var(--adf-header-h) + 32px); aspect-ratio: 4 / 5; }
+}
+
+/* ── 料金 ───────────────────────────────────────────────── */
+.mk-pricing__grid {
+  display: grid;
+  gap: 16px;
+}
+.mk-pricing__card {
+  text-align: center;
+  padding: 30px 20px 26px;
+  background: var(--adf-paper);
+  border: 1px solid var(--adf-line);
+  border-top: 3px solid var(--adf-navy-800);
+  border-radius: var(--adf-radius-lg);
+  box-shadow: 0 12px 32px -20px rgba(7, 26, 48, 0.25);
+}
+.mk-pricing__label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--adf-navy-800);
+}
+.mk-pricing__num {
+  margin: 4px 0 0;
+  font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(64px, 18vw, 84px);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--adf-navy-900);
+}
+.mk-pricing__num small {
+  margin-left: 4px;
+  font-size: 0.34em;
+  font-weight: 800;
+  color: var(--adf-accent-deep);
+}
+.mk-pricing__text {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--adf-text-mute);
+}
+.mk-pricing__note {
+  margin: 20px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--adf-text-mute);
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .mk-pricing__grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+
+/* ── 体制 ───────────────────────────────────────────────── */
+.mk-team__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.mk-team__item {
+  padding: 18px 20px;
+  background: var(--adf-paper);
+  border-left: 3px solid var(--adf-accent);
+  border-radius: var(--adf-radius);
+  box-shadow: 0 8px 24px -18px rgba(7, 26, 48, 0.3);
+}
+.mk-team__item h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--adf-text);
+}
+.mk-team__item p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--adf-text-mute);
+}
+
+/* ── 支援の流れ ─────────────────────────────────────────── */
+.mk-flow__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  counter-reset: mk;
+}
+.mk-flow__item {
+  position: relative;
+  padding: 20px 20px 20px 22px;
+  background: var(--adf-paper-2);
+  border: 1px solid var(--adf-line);
+  border-radius: var(--adf-radius-lg);
+}
+.mk-flow__step {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--adf-accent-deep);
+}
+.mk-flow__item h3 {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--adf-text);
+}
+.mk-flow__item p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--adf-text-mute);
+}
+@media (min-width: 1024px) {
+  .mk-flow__list { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .mk-flow__item { padding: 22px 18px; }
+}
+
+/* ── 最終CTA（写真の上に紺を重ねる） ───────────────────── */
+.mk-final {
+  position: relative;
+  overflow: hidden;
+  padding: 88px 0;
+  background: var(--adf-navy-950);
+  color: #fff;
+  text-align: center;
+}
+.mk-final__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+}
+.mk-final__inner { position: relative; z-index: 1; }
+.mk-final__eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: var(--adf-accent-hi);
+}
+.mk-final__title {
+  margin: 12px 0 0;
+  font-size: clamp(26px, 6.6vw, 44px);
+  font-weight: 800;
+  line-height: 1.45;
+  color: #fff;
+}
+.mk-final__lead {
+  margin: 20px auto 0;
+  max-width: 40em;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--adf-text-inv-mute);
+}
+.mk-final__cta {
+  max-width: 520px;
+  margin: 32px auto 0;
+}
+.mk-final__cta .adf-cta__label { white-space: nowrap; }
+.mk-final__cta p {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+}
+@media (max-width: 420px) {
+  .mk-final__cta .adf-cta { padding-inline: 18px; gap: 8px; }
+  .mk-final__cta .adf-cta__label { font-size: 15px; }
+}
+@media (min-width: 768px) {
+  .mk-final { padding: 128px 0; }
+  .mk-final__lead { font-size: 16px; }
+}

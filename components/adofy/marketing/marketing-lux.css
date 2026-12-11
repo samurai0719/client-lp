@@ -1,0 +1,210 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   マーケティング支援LP（/adofy-marketing）だけの高級感テーマ。
+   ファーストビューの「紺×金・明朝」に合わせ、.adf-lp.mk-lux の中だけを上書きする。
+   集客ホームページLP（/adofy）には影響しない。
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.adf-lp.mk-lux {
+  --adf-navy-950: #0a1830;
+  --adf-navy-900: #0d1f3c;
+  --adf-navy-800: #142a4f;
+  --adf-accent: #b8923f;
+  --adf-accent-hi: #d9b970;
+  --adf-accent-deep: #8f6c26;
+  --adf-paper-2: #f6f4ef;
+  --adf-paper-3: #ece8df;
+  --adf-line: #e2ddd1;
+  --adf-line-dark: rgba(217, 185, 112, 0.22);
+  --mk-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  background: #fbfaf7;
+}
+
+/* 見出しは明朝で、字間を広く */
+.mk-lux .adf-head__title,
+.mk-lux .mk-final__title,
+.mk-lux .adf-ss__closing-title,
+.mk-lux .mk-problems__answer p,
+.mk-lux .mk-services__item h3,
+.mk-lux .mk-team__item h3,
+.mk-lux .mk-flow__item h3,
+.mk-lux .mk-pricing__label,
+.mk-lux .adf-ss__title,
+.mk-lux .adf-ss__company {
+  font-family: var(--mk-serif);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.mk-lux .adf-head__title { font-size: clamp(25px, 6vw, 42px); line-height: 1.55; }
+.mk-lux .adf-head__eyebrow {
+  font-family: var(--mk-serif);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: var(--adf-accent);
+}
+.mk-lux .adf-head__tick { background: var(--adf-accent); }
+.mk-lux .adf-head__rule { width: 64px; height: 1px; background: var(--adf-accent); }
+
+/* セクションの余白を広めに */
+@media (min-width: 1024px) {
+  .mk-lux .adf-section { padding: 144px 0; }
+}
+
+/* 暗い面：深い紺に金の細線 */
+.mk-lux .adf-sec-dark { background: var(--adf-navy-950); }
+.mk-lux .adf-sec-dark .adf-head__rule,
+.mk-lux .adf-sec-dark .adf-head__tick { background: var(--adf-accent-hi); }
+.mk-lux .adf-sec-dark .adf-head__eyebrow { color: var(--adf-accent-hi); }
+
+/* ヘッダー */
+.mk-lux .adf-header.is-stuck,
+.mk-lux .adf-header { background: rgba(10, 24, 48, 0.96); border-bottom: 1px solid rgba(217, 185, 112, 0.28); }
+
+/* CTA：金色のボタン（光沢は控えめ） */
+.mk-lux .adf-cta {
+  background: var(--adf-accent);
+  color: #fff;
+  border: 1px solid #a7843a;
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+  box-shadow: 0 10px 26px -12px rgba(143, 108, 38, 0.65);
+}
+.mk-lux .adf-cta--sm { box-shadow: 0 6px 16px -8px rgba(143, 108, 38, 0.6); }
+.mk-lux .adf-cta:hover,
+.mk-lux .adf-cta:focus-visible {
+  background: var(--adf-accent-deep);
+  filter: none;
+  box-shadow: 0 14px 30px -12px rgba(143, 108, 38, 0.75);
+}
+
+/* 写真：角を小さく、金の細枠 */
+.mk-lux .mk-split__photo,
+.mk-lux .mk-services__photo {
+  border-radius: 2px;
+  outline: 1px solid rgba(184, 146, 63, 0.45);
+  outline-offset: 10px;
+}
+
+/* お悩み */
+.mk-lux .mk-problems__item {
+  background: #fff;
+  border-color: var(--adf-line);
+  border-radius: 2px;
+  font-weight: 600;
+}
+.mk-lux .mk-problems__check { background: var(--adf-navy-900); color: var(--adf-accent-hi); }
+.mk-lux .mk-problems__answer strong { color: var(--adf-navy-900); border-bottom-color: var(--adf-accent); }
+
+/* サービス */
+.mk-lux .mk-services__no { font-family: var(--mk-serif); color: var(--adf-accent-hi); font-size: 18px; }
+
+/* 実績 */
+.mk-lux .adf-ss__stats { border-radius: 2px; border: 1px solid rgba(217, 185, 112, 0.35); }
+.mk-lux .adf-ss__stat-num,
+.mk-lux .adf-ss__metric-num,
+.mk-lux .mk-pricing__num { font-family: var(--mk-serif); font-weight: 600; letter-spacing: 0; }
+.mk-lux .adf-ss__stat-num small,
+.mk-lux .adf-ss__metric-num small,
+.mk-lux .mk-pricing__num small { color: var(--adf-accent); }
+.mk-lux .adf-ss__stat-num small { color: var(--adf-accent-hi); }
+.mk-lux .adf-ss__card {
+  border-radius: 2px;
+  border-top-width: 2px;
+  box-shadow: 0 1px 2px rgba(10, 24, 48, 0.04), 0 18px 40px -26px rgba(10, 24, 48, 0.28);
+}
+.mk-lux .adf-ss__card.is-painting { --ss-tone: var(--adf-accent); }
+.mk-lux .adf-ss__card.is-exterior { --ss-tone: var(--adf-navy-800); }
+.mk-lux .adf-ss__case { font-family: var(--mk-serif); letter-spacing: 0.24em; color: var(--adf-accent-deep); }
+.mk-lux .adf-ss__industry { border-radius: 2px; }
+.mk-lux .adf-ss__measures li { border-radius: 2px; background: var(--adf-paper-2); }
+.mk-lux .adf-ss__mock,
+.mk-lux .adf-ss__plain { border-radius: 2px; }
+.mk-lux .adf-ss__closing { border-radius: 2px; border: 1px solid rgba(217, 185, 112, 0.35); }
+.mk-lux .adf-ss__closing-limited > span:first-child { color: var(--adf-accent-hi); }
+
+/* 料金 */
+.mk-lux .mk-pricing__card {
+  border-radius: 2px;
+  border-top: 2px solid var(--adf-accent);
+  background: #fff;
+}
+.mk-lux .mk-pricing__label { color: var(--adf-navy-900); }
+
+/* 体制・流れ */
+.mk-lux .mk-team__item { border-radius: 2px; border-left: 2px solid var(--adf-accent); }
+.mk-lux .mk-flow__item { background: #fff; border-radius: 2px; border-top: 2px solid var(--adf-accent); }
+.mk-lux .mk-flow__step { font-family: var(--mk-serif); letter-spacing: 0.22em; color: var(--adf-accent-deep); }
+
+/* 最終CTA */
+.mk-lux .mk-final { background: var(--adf-navy-950); }
+.mk-lux .mk-final__bg { opacity: 0.18; }
+.mk-lux .mk-final__eyebrow { font-family: var(--mk-serif); letter-spacing: 0.36em; color: var(--adf-accent-hi); }
+.mk-lux .mk-final__title { font-size: clamp(28px, 7vw, 48px); }
+
+/* フッター */
+.mk-lux .adf-footer { background: #071226; border-top: 1px solid rgba(217, 185, 112, 0.25); }
+
+/* ── 相談フォーム（/adofy-marketing/contact） ─────────────── */
+.mk-lux .mk-cheader { background: #0a1830; border-bottom: 1px solid rgba(217, 185, 112, 0.28); }
+.mk-lux .mk-cintro { text-align: center; padding-top: 28px; }
+.mk-lux .mk-cintro__eyebrow {
+  margin: 0;
+  font-family: var(--mk-serif);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: var(--adf-accent);
+}
+.mk-lux .mk-cintro__title {
+  margin-top: 10px;
+  font-family: var(--mk-serif);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--adf-navy-900);
+}
+.mk-lux .mk-cintro__lead {
+  margin: 14px auto 0;
+  max-width: 34em;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--adf-text-mute);
+}
+
+/* 文節単位で折り返す（Phrases コンポーネント） */
+.mk-ph { display: inline-block; }
+.mk-lux .adf-head__lead,
+.mk-lux p,
+.mk-lux li { word-break: auto-phrase; }
+
+/* CTAの直前の案内（人気・1社限定）：金の枠で囲んで目立たせる */
+.mk-lux .mk-urgency {
+  margin: 0 auto 18px;
+  padding: 14px 18px 16px;
+  border: 1px solid rgba(217, 185, 112, 0.7);
+  background: rgba(217, 185, 112, 0.08);
+  text-align: center;
+}
+.mk-lux .mk-urgency p { margin: 0; }
+.mk-lux .mk-urgency__lead {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.82);
+}
+.mk-lux .mk-urgency__main {
+  margin-top: 4px !important;
+  font-family: var(--mk-serif);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.mk-lux .mk-urgency__main strong {
+  font-size: 1.25em;
+  color: var(--adf-accent-hi);
+  border-bottom: 1px solid var(--adf-accent-hi);
+}
+@media (min-width: 768px) {
+  .mk-lux .mk-urgency { padding: 16px 28px 18px; }
+  .mk-lux .mk-urgency__lead { font-size: 14px; }
+  .mk-lux .mk-urgency__main { font-size: 18px; }
+}

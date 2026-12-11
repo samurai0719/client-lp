@@ -52,6 +52,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.rewrite(new URL("/adofy", request.url));
   }
 
+  // ── 建設業特化型マーケティング支援LP（marketing.adofy-site.com） ─────────
+  if (hostname === "marketing.adofy-site.com" && pathname === "/") {
+    return NextResponse.rewrite(new URL("/adofy-marketing", request.url));
+  }
+
   // ── 採用レスキュー（saiyo.adofy-site.com） ────────────────────────────
   if (hostname === "saiyo.adofy-site.com" && pathname === "/") {
     return NextResponse.rewrite(new URL("/saiyo-rescue", request.url));

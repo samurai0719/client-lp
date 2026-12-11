@@ -47,6 +47,18 @@ export const TOPIC_CHOICES: Choice[] = [
   { value: "other", label: "その他" },
 ];
 
+/**
+ * マーケティング支援LP（/adofy-marketing）の相談フォームで出す相談内容。
+ * value はサーバーの許可リスト（TOPIC_VALUES）にある値だけを使い、文言だけを集客支援向けにする。
+ */
+export const MARKETING_TOPIC_CHOICES: Choice[] = [
+  { value: "inquiries", label: "新規のお問い合わせを増やしたい" },
+  { value: "direct", label: "元請け・一般のお客様から直接受注したい" },
+  { value: "ads", label: "Web広告（Meta広告など）の運用を任せたい" },
+  { value: "unsure", label: "何から始めればよいか相談したい" },
+  { value: "other", label: "その他" },
+];
+
 export const PROBLEM_CHOICES: Choice[] = [
   { value: "subcontract", label: "下請け仕事が中心で利益が残らない" },
   { value: "lowprice", label: "元請けからの受注金額が安い" },

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   CONTACT_TIME_CHOICES, EMPTY_FORM, INDUSTRY_CHOICES, PLAN_CHOICES,
-  PREFECTURES, STEP_TITLES, TOPIC_CHOICES,
+  PREFECTURES, STEP_TITLES, TOPIC_CHOICES, MARKETING_TOPIC_CHOICES,
   TOTAL_STEPS, firstIncompleteStep, normalizePlanParam, validateStep,
   type Choice, type FormData,
 } from "./formConfig";
@@ -18,7 +18,18 @@ import { fireLpInsightLead } from "@/components/analytics/lpInsightLead";
 
 const CONFIRM_STEP = TOTAL_STEPS - 1; // 最後は確認画面
 
-export default function ConsultationForm() {
+/**
+ * variant="marketing" はマーケティング支援LP（/adofy-marketing）用。
+ * 相談内容の選択肢を集客支援向けにし、送信後は thanksPath へ移動する。送信先APIと計測は共通。
+ */
+export default function ConsultationForm({
+  variant = "hp",
+  thanksPath = "/contact/thanks",
+}: {
+  variant?: "hp" | "marketing";
+  thanksPath?: string;
+} = {}) {
+  const topicChoices = variant === "marketing" ? MARKETING_TOPIC_CHOICES : TOPIC_CHOICES;
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -180,7 +191,7 @@ export default function ConsultationForm() {
       markSubmitted();
       clearForm();
       clearAttribution();
-      router.push("/contact/thanks");
+      router.push(thanksPath);
     } catch {
       setError(
         "通信エラーが発生しました。入力内容は保持されていますので、電波状況をご確認のうえ再度お試しください。"
@@ -189,7 +200,7 @@ export default function ConsultationForm() {
       submitting.current = false;
       setSending(false);
     }
-  }, [agreed, data, honeypot, router, scrollTop]);
+  }, [agreed, data, honeypot, router, scrollTop, thanksPath]);
 
   // 送信完了ページへ遷移するまでの間、二重送信を防ぐためボタンを無効化する
   const disabled = sending;
@@ -259,7 +270,7 @@ export default function ConsultationForm() {
         {step === 1 && (
           <Question step={2} total={TOTAL_STEPS} title="今回ご相談したい内容を教えてください">
             <ChoiceCards
-              name="相談内容" choices={TOPIC_CHOICES} columns={1}
+              name="相談内容" choices={topicChoices} columns={1}
               value={data.consultationTopics[0] ?? ""}
               onChange={(v) =>
                 v === "other"
@@ -327,6 +338,7 @@ export default function ConsultationForm() {
         {step === CONFIRM_STEP && (
           <ConfirmPanel
             data={data}
+            topicChoices={topicChoices}
             agreed={agreed}
             sending={sending}
             onAgree={setAgreed}
@@ -396,9 +408,10 @@ function labelsOf(choices: Choice[], values: string[], other?: string): string {
 }
 
 function ConfirmPanel({
-  data, agreed, sending, onAgree, onEdit, onSubmit,
+  data, topicChoices, agreed, sending, onAgree, onEdit, onSubmit,
 }: {
   data: FormData;
+  topicChoices: Choice[];
   agreed: boolean;
   sending: boolean;
   onAgree: (v: boolean) => void;
@@ -411,7 +424,7 @@ function ConfirmPanel({
   */
   const rows: { step?: number; label: string; value: string }[] = [
     { step: 0, label: "主な事業内容", value: labelsOf(INDUSTRY_CHOICES, data.industries, data.industryOther) },
-    { step: 1, label: "ご相談内容", value: labelsOf(TOPIC_CHOICES, data.consultationTopics, data.consultationOther) },
+    { step: 1, label: "ご相談内容", value: labelsOf(topicChoices, data.consultationTopics, data.consultationOther) },
     {
       step: 2, label: "会社情報",
       value: [
