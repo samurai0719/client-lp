@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import GaikouDiagnosis from "./GaikouDiagnosis";
 import TakanagaMetaPixel from "@/components/analytics/TakanagaMetaPixel";
+import TakanagaLpExtraPixel from "@/components/analytics/TakanagaLpExtraPixel";
 import LpInsightTracker from "@/components/analytics/LpInsightTracker";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function GaikouDiagnosisPage() {
   return (
     <>
       <TakanagaMetaPixel />
+      <TakanagaLpExtraPixel />
       {/* LP Insight: 診断ページもヒートマップ計測し、完了時のCV送信(fireLpInsightLead)を可能にする */}
       <LpInsightTracker />
       {/* Ptengine（外構プラン無料診断ページ限定） */}

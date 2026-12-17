@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseAdminConfigured } from "@/lib/supabase/check";
 import { findOrCreateCustomer, findRecentDuplicateLead, nameMismatchNote } from "@/lib/crm/customers";
 import { uploadLeadImages } from "@/lib/storage/leadImages";
+import { notifyElevenLead } from "@/lib/push/elevenLeadPush";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 株式会社イレブンのサイトからの問い合わせを外構CRM（company='eleven'）へ登録する受付口。
@@ -144,6 +145,8 @@ export async function POST(req: Request) {
       console.error("[eleven-contact] image upload failed:", err)
     );
   }
+
+  await notifyElevenLead({ leadId: lead.id, name, city: str(body.city, 60) || null, workTypes });
 
   return NextResponse.json({ ok: true });
 }

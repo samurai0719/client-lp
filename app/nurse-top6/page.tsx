@@ -407,6 +407,88 @@ function DetailCard({ d }: { d: Detail }) {
   );
 }
 
+/** 指さしアイコン（クリックを促す） */
+function TapHand() {
+  return (
+    <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" className="n6x-hand">
+      <path d="M8 9l4 4M15 4l1 6M3 17l6 1" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+      <path
+        d="M17 14c0-2 3-2 3 0v13l1-1c0-2 3-2 3 0v1c0-2 3-2 3 0v1c0-2 3-2 3 0v8c0 5-3 8-8 8h-2c-3 0-5-1-7-4l-5-7c-1-2 1-4 3-2l3 3z"
+        fill="#fff"
+        stroke="#222"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** FV直下の「看護師転職サイトTOP3」 */
+function TopPicks({ senka, worker, roo }: { senka: Site; worker: Site; roo: Site }) {
+  const subs = [
+    { s: worker, lead: "非常勤の方はコチラ！", text: "6ヶ月以内に転職したい方におすすめ！地方の求人や珍しい求人に出会いやすい転職サイト！", tone: "lav" },
+    { s: roo, lead: "都心部の転職なら！", text: "累計利用者数が60万人を突破している大手転職サイト！特に都心部に強く良い求人が見つかりやすい", tone: "org" },
+  ];
+  return (
+    <section className="n6x" aria-labelledby="n6x-title">
+      <h2 id="n6x-title" className="n6x-title">
+        <svg viewBox="0 0 64 56" width="40" height="35" aria-hidden="true" className="n6x-trophy">
+          <path d="M18 6h28v14a14 14 0 0 1-28 0z" fill="#f2c14e" stroke="#c8931d" strokeWidth="2" />
+          <path d="M18 10H8c0 9 5 14 11 14M46 10h10c0 9-5 14-11 14" fill="none" stroke="#c8931d" strokeWidth="3" />
+          <path d="M28 34h8v8h-8zM20 42h24v6H20z" fill="#c8931d" />
+        </svg>
+        <span>
+          看護師転職サイトTOP<b>3</b>
+        </span>
+      </h2>
+
+      <div className="n6x-first">
+        <div className="n6x-medal"><Medal rank={1} size={50} /></div>
+        <p className="n6x-first__lead">週休3日、年収500万円以上の求人なら！</p>
+        <div className="n6x-first__body">
+          <div className="n6x-first__name">
+            <Logo site={senka} className="n6x-first__logo" />
+            <span className="n6x-badge">オススメ！</span>
+          </div>
+          <div className="n6x-first__row">
+            <a href={senka.href} target="_blank" rel="noopener sponsored" className="n6x-first__img">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/nurse-ranking/banner-nurse-senka.png" width={600} height={500} alt="ナース専科 転職 看護師転職 4年連続No.1" />
+            </a>
+            <p className="n6x-first__text">
+              <em>求人数約21万件</em>と業界トップクラスのナース専科。<em>週休3日、日勤のみ</em>の求人は<em>人気上昇中</em>の求人です。気になる方は早めに確認して頂く事をおすすめします。
+            </p>
+          </div>
+          <a href={senka.href} target="_blank" rel="noopener sponsored" className="n6x-cta">
+            <span>
+              ナース専科
+              <br />
+              週休3日の求人を見てみる
+            </span>
+            <TapHand />
+          </a>
+        </div>
+      </div>
+
+      <div className="n6x-subs">
+        {subs.map(({ s, lead, text, tone }) => (
+          <div key={s.id} className="n6x-sub">
+            <div className="n6x-medal"><Medal rank={s.rank} size={44} /></div>
+            <p className={`n6x-sub__lead n6x-sub__lead--${tone}`}>{lead}</p>
+            <div className="n6x-sub__body">
+              <Logo site={s} className="n6x-sub__logo" />
+              <p className="n6x-sub__text">{text}</p>
+              <a href={s.href} target="_blank" rel="noopener sponsored" className="n6x-sub__btn">
+                求人を見る
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function NurseTop6Page() {
   const senka = siteById("nurse-senka");
   const worker = siteById("nurse-worker");
@@ -439,6 +521,8 @@ export default function NurseTop6Page() {
           fetchPriority="high"
         />
 
+        {/* FV直下：看護師転職サイトTOP3（2026-12-14 追加。スマホ表示を基準にしたデザイン） */}
+        <TopPicks senka={senka} worker={worker} roo={roo} />
 
         <section className="n6-compare" aria-labelledby="n6-compare-title">
           <h2 id="n6-compare-title" className="n6-compare__title">

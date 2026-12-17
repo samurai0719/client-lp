@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { isAuthBypassEnabled } from "@/lib/auth/bypass";
+import { isTakanagaAdminEmail } from "@/lib/auth/adminCheck";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -127,7 +128,10 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (pathname === "/admin/login" && user) {
+  // ログインできても許可リストに無いアカウントは高長建設の管理画面に入れない
+  const canUseTakanagaAdmin = isTakanagaAdminEmail(user?.email);
+
+  if (pathname === "/admin/login" && canUseTakanagaAdmin) {
     return NextResponse.redirect(new URL("/admin", request.url));
   }
   if (pathname === "/adofy-admin/login" && user) {
@@ -146,8 +150,10 @@ export async function proxy(request: NextRequest) {
     return supabaseResponse;
   }
 
-  if (pathname !== "/admin/login" && !user) {
-    return NextResponse.redirect(new URL("/admin/login", request.url));
+  if (pathname !== "/admin/login" && !canUseTakanagaAdmin) {
+    const login = new URL("/admin/login", request.url);
+    if (user) login.searchParams.set("denied", "1");
+    return NextResponse.redirect(login);
   }
 
   return supabaseResponse;

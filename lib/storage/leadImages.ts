@@ -51,7 +51,10 @@ export async function uploadLeadImages(
 
     const path = `${leadId}/${crypto.randomUUID()}.${detected.ext}`;
 
-    const { error: uploadErr } = await db.storage.from(BUCKET).upload(path, file, {
+    // 種類が付いていないファイル（APIで受けたbase64の写真など）は保存先に断られるため、
+    // 中身から判定した種類を付け直してから保存する
+    const body = new Blob([await file.arrayBuffer()], { type: detected.mime });
+    const { error: uploadErr } = await db.storage.from(BUCKET).upload(path, body, {
       contentType: detected.mime,
       upsert: false,
     });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, type FormEvent } from "react";
+import { useState, useEffect, useSyncExternalStore, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/check";
@@ -24,6 +24,14 @@ export default function AdminLoginPage() {
   }, [router]);
 
   const supabaseReady = isSupabaseConfigured();
+
+  // proxy.ts が許可リスト外のアカウントをここへ戻したときの案内
+  const denied = useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(location.search).has("denied"),
+    () => false
+  );
+  const shownError = error || (denied ? "このアカウントには管理画面の利用権限がありません" : "");
 
   async function handleLogin(e: FormEvent) {
     e.preventDefault();
@@ -106,7 +114,7 @@ export default function AdminLoginPage() {
                 placeholder="••••••••"
               />
             </div>
-            {error && <p className="text-xs text-red-600">{error}</p>}
+            {shownError && <p className="text-xs text-red-600">{shownError}</p>}
             <button
               type="submit"
               disabled={loading}

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/check";
 import { useAdminBrand } from "@/components/admin/brand";
+import ElevenShell from "@/components/eleven-crm/ElevenShell";
 import {
   Users,
   Calendar,
@@ -24,6 +25,12 @@ const navItems = [
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
+  // 株式会社イレブンは専用の画面（似顔絵・ログイン中・対応中つき）
+  if (useAdminBrand()?.company === "eleven") return <ElevenShell>{children}</ElevenShell>;
+  return <TakanagaShell>{children}</TakanagaShell>;
+}
+
+function TakanagaShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);

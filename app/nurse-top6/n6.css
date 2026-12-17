@@ -314,3 +314,42 @@ html:has(.n6), body:has(.n6) { background: #ece7e4; }
 .n6-cta, .n6-first__cta, .n6-last__cta { box-shadow: 0 5px 0 var(--cta-d), 0 14px 28px rgba(196, 95, 5, .32), 0 4px 10px rgba(0, 0, 0, .12); }
 .n6-sub__btn { box-shadow: 0 4px 12px rgba(196, 95, 5, .18); }
 .n6-index__btn { box-shadow: 0 3px 8px rgba(0, 0, 0, .18); }
+
+/* ── FV直下：看護師転職サイトTOP3（2026-12-14 追加・スマホ基準） ───────────── */
+.n6x { --teal: #56c4cc; --teal-d: #3a9fa7; padding: 22px 12px 30px; background: #fbf8f4; }
+.n6x-title { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 6px; font-size: clamp(15px, 4.6vw, 22px); font-weight: 800; letter-spacing: .04em; color: #4a4a4a; line-height: 1.3; white-space: nowrap; }
+.n6x-trophy { flex: none; transform: rotate(-12deg); }
+.n6x-title b { display: inline-block; margin-left: 2px; font-family: Arial, sans-serif; font-weight: 900; font-size: 1.55em; line-height: 1; color: #fbe1ea; -webkit-text-stroke: 1.5px #e9a2bb; vertical-align: -.08em; }
+.n6x-medal { display: flex; justify-content: center; position: relative; z-index: 1; margin-bottom: -10px; }
+.n6x-medal svg { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .15)); }
+
+.n6x-first { margin: 0 0 26px; }
+.n6x-first__lead,
+.n6x-first__body { background: #fff; }
+.n6x-first__lead { margin: 0; padding: 14px 10px 12px; background: #f7ecc9; border: 1px solid #e6dccb; border-bottom: 0; border-radius: 10px 10px 0 0; text-align: center; font-size: clamp(11.5px, 3.2vw, 14px); font-weight: 600; color: #555; letter-spacing: .04em; }
+.n6x-first__body { padding: 12px 12px 18px; border: 1px solid #e6dccb; border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+.n6x-first__name { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.n6x-first__logo { width: min(160px, 46%); height: auto; }
+.n6x-badge { flex: none; padding: 5px 12px; background: #ee6a3c; color: #fff; font-weight: 700; font-size: clamp(10.5px, 2.9vw, 13px); border-radius: 7px; letter-spacing: .04em; line-height: 1.4; }
+.n6x-first__row { display: grid; grid-template-columns: 40% 1fr; gap: 10px; align-items: start; }
+.n6x-first__img { display: block; }
+.n6x-first__img img { width: 100%; height: auto; }
+.n6x-first__text { margin: 0; font-size: clamp(10.5px, 2.85vw, 13px); line-height: 1.65; color: #555; letter-spacing: 0; line-break: anywhere; word-break: break-all; }
+.n6x-first__text em { color: #e5473a; font-weight: 600; }
+.n6x-cta { position: relative; display: flex; align-items: center; justify-content: center; margin: 18px auto 0; max-width: 520px; min-height: 64px; padding: 10px 48px; background: var(--teal); color: #fff; text-align: center; text-decoration: none; font-weight: 800; font-size: clamp(13px, 3.7vw, 17px); line-height: 1.5; letter-spacing: .05em; border-radius: 22px; box-shadow: 0 5px 0 var(--teal-d); transition: transform .15s, box-shadow .15s; }
+.n6x-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--teal-d); }
+.n6x-hand { position: absolute; right: 12px; top: 50%; width: 32px; height: 32px; transform: translateY(-50%); animation: n6x-tap 1.2s ease-in-out infinite; }
+@keyframes n6x-tap { 0%, 100% { transform: translateY(-50%) scale(1); } 50% { transform: translateY(-42%) scale(.9); } }
+
+.n6x-subs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.n6x-sub { display: flex; flex-direction: column; min-width: 0; }
+.n6x-sub__lead { margin: 0; padding: 16px 6px 12px; border: 1px solid #e3dde8; border-bottom: 0; border-radius: 10px 10px 0 0; text-align: center; font-size: clamp(10.5px, 2.95vw, 13px); font-weight: 600; color: #4a4a4a; letter-spacing: .02em; line-height: 1.5; }
+.n6x-sub__lead--lav { background: #cfcde6; }
+.n6x-sub__lead--org { background: #eda465; }
+.n6x-sub__body { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 8px; padding: 12px 10px 14px; background: #fff; border: 1px solid #e3dde8; border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+.n6x-sub__logo { width: auto; max-width: 88%; height: auto; max-height: 34px; }
+.n6x-sub__text { flex: 1; margin: 0; font-size: clamp(10.5px, 2.9vw, 12.5px); line-height: 1.7; color: #555; text-align: center; overflow-wrap: anywhere; }
+.n6x-sub__btn { display: block; width: 100%; max-width: 220px; padding: 9px 4px; background: var(--teal); color: #fff; text-align: center; text-decoration: none; font-size: clamp(11px, 3.1vw, 13px); font-weight: 700; border-radius: 6px; box-shadow: 0 3px 0 var(--teal-d); }
+.n6x-sub__btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--teal-d); }
+@media (max-width: 350px) { .n6x-first__row { grid-template-columns: 1fr; } .n6x-first__img { max-width: 220px; margin: 0 auto; } .n6x-first__text { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .n6x-hand { animation: none; } }

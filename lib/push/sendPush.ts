@@ -49,14 +49,19 @@ export async function sendPushToUser(userId: string, payload: PushPayload) {
 }
 
 export async function sendPushToAll(payload: PushPayload) {
+  // LP の問い合わせ通知は高長建設の人にだけ送る（株式会社イレブンの人には届けない）
+  return sendPushToCompany("takanaga", payload);
+}
+
+/** その会社の顧客管理で「通知を有効にする」を押した端末すべてに送る */
+export async function sendPushToCompany(company: "takanaga" | "eleven", payload: PushPayload) {
   const { publicKey, privateKey, subject } = getVapidKeys();
   if (!publicKey || !privateKey) return;
 
   webpush.setVapidDetails(subject, publicKey, privateKey);
 
   const db = createAdminClient();
-  // LP の問い合わせ通知は高長建設の人にだけ送る（株式会社イレブンの人には届けない）
-  const { data: members } = await db.from("profiles").select("id").eq("company", "takanaga");
+  const { data: members } = await db.from("profiles").select("id").eq("company", company);
   const memberIds = (members ?? []).map((m) => m.id);
   if (!memberIds.length) return;
   const { data: subs } = await db

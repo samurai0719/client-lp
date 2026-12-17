@@ -295,19 +295,26 @@
 }
 
 /* ── 09 料金 ───────────────────────────────────────────────────────── */
-.mk2-prices { display: grid; gap: 16px; }
-.mk2-price { background: #fff; border: 1px solid var(--c-line); border-top: 3px solid var(--c-navy); padding: 26px 22px 28px; text-align: center; }
-.mk2-price__label { font-size: 14px; font-weight: 700; color: var(--c-navy); }
-.mk2-price__num { margin-top: 6px !important; font-family: var(--f-en); font-size: 64px; font-weight: 700; line-height: 1.1; color: var(--c-gold); }
-.mk2-price__num small { font-family: var(--f-ja); font-size: 22px; margin-left: 4px; color: var(--c-navy); }
-.mk2-price:last-child .mk2-price__num { font-family: var(--f-ja); font-size: 44px; line-height: 1.45; }
-.mk2-price__text { margin-top: 8px !important; font-size: 14px; color: var(--c-mute); }
-.mk2-price__note { margin-top: 20px !important; font-size: 12px; color: var(--c-mute); text-align: center; }
+.mk2-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mk2-price { background: #fff; border: 1px solid var(--c-line); border-top: 3px solid var(--c-navy); padding: 20px 14px 22px; text-align: center; display: flex; flex-direction: column; }
+.mk2-price__label { font-size: 13px; font-weight: 700; color: var(--c-navy); }
+.mk2-price__num { margin-top: 6px !important; font-family: var(--f-en); font-size: 52px; font-weight: 700; line-height: 1.1; color: var(--c-gold); min-height: 64px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 2px; }
+.mk2-price__num small { font-family: var(--f-ja); font-size: 18px; margin-left: 2px; color: var(--c-navy); }
+.mk2-price.is-text .mk2-price__num { font-family: var(--f-ja); font-size: 24px; line-height: 1.3; flex-direction: column; }
+.mk2-price.is-text .mk2-price__num small { font-size: 15px; margin: 2px 0 0; }
+.mk2-price__text { margin-top: 8px !important; font-size: 12.5px; line-height: 1.7; color: var(--c-mute); text-align: left; }
+.mk2-price__notes { margin-top: 20px !important; display: grid; gap: 4px; font-size: 12.5px; color: var(--c-mute); text-align: center; }
+.mk2-price__notes strong { color: var(--c-navy); }
 @media (min-width: 900px) {
-  .mk2-prices { grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1040px; margin-inline: auto; }
-  .mk2-price { padding: 36px 28px 38px; }
-  .mk2-price__num { font-size: 80px; }
-  .mk2-price:last-child .mk2-price__num { font-size: 52px; line-height: 1.54; }
+  .mk2-prices { grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1120px; margin-inline: auto; }
+  .mk2-price { padding: 32px 22px 34px; }
+  .mk2-price__label { font-size: 14px; }
+  .mk2-price__num { font-size: 72px; min-height: 92px; }
+  .mk2-price__num small { font-size: 22px; }
+  .mk2-price.is-text .mk2-price__num { font-size: 32px; }
+  .mk2-price.is-text .mk2-price__num small { font-size: 18px; }
+  .mk2-price__text { font-size: 14px; text-align: center; }
+  .mk2-price__notes { font-size: 13px; }
 }
 
 /* ── 10 流れ ───────────────────────────────────────────────────────── */
@@ -385,3 +392,73 @@
 .mk2 .mk2-contact__form .adf-input:focus,
 .mk2 .mk2-contact__form input:focus,
 .mk2 .mk2-contact__form textarea:focus { box-shadow: 0 0 0 3px rgba(23, 60, 100, 0.14); }
+
+/* ── LPO：2つ目のCTA（エリアの空き状況） ─────────────────────────── */
+.mk2-ctablock .mk2-cta + .mk2-cta { margin-top: 12px; }
+.mk2-cta--area { background: #fff; color: var(--c-navy) !important; border: 1.5px solid var(--c-navy); }
+.mk2-cta--area:hover { background: var(--c-bg2); border-color: var(--c-navy); }
+.mk2-cta--area.mk2-cta--lg { min-height: 56px; font-size: 15px; }
+.mk2-cta--lg:not(.mk2-cta--area) { box-shadow: 0 10px 24px -14px rgba(11, 32, 57, 0.6); }
+.mk2-sec--navy .mk2-cta--area { background: transparent; color: #fff !important; border-color: rgba(255, 255, 255, 0.7); }
+.mk2-sec--navy .mk2-cta--area:hover { background: rgba(255, 255, 255, 0.08); }
+.mk2-excl__cta { margin-top: 10px; }
+@media (max-width: 380px) { .mk2-cta--area.mk2-cta--lg { font-size: 14px; } }
+
+/* ── LPO：ファーストビュー直下の1社限定 ───────────────────────────── */
+.mk2-limit { text-align: center; margin: 0 auto 28px; max-width: 640px; padding: 22px 16px 24px; border: 1px solid var(--c-line); border-top: 3px solid var(--c-gold); background: #fff; }
+.mk2-limit__nation span { display: inline-block; padding: 3px 12px; background: var(--c-navy); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.mk2-limit__main { margin-top: 12px !important; display: flex; flex-direction: column; align-items: center; color: var(--c-navy); font-weight: 700; }
+.mk2-limit__pre { font-size: 18px; letter-spacing: 0.04em; line-height: 1.5; }
+.mk2-limit__num { display: flex; align-items: baseline; justify-content: center; gap: 4px; font-size: 22px; line-height: 1; margin-top: 2px; }
+.mk2-limit__num strong { font-family: var(--f-en); font-size: 88px; line-height: 0.95; color: var(--c-gold); letter-spacing: -0.02em; margin: 0 2px; }
+.mk2-limit__num span { font-size: 30px; }
+.mk2-limit__lead { margin-top: 14px !important; font-size: 17px; font-weight: 700; line-height: 1.6; color: var(--c-navy); }
+.mk2-limit__text { margin-top: 6px !important; font-size: 14px; line-height: 1.75; color: var(--c-mute); }
+@media (min-width: 768px) {
+  .mk2-limit { padding: 30px 32px 32px; margin-bottom: 36px; }
+  .mk2-limit__main { flex-direction: row; justify-content: center; align-items: baseline; gap: 18px; }
+  .mk2-limit__pre { font-size: 22px; }
+  .mk2-limit__num { font-size: 26px; }
+  .mk2-limit__num strong { font-size: 104px; }
+  .mk2-limit__num span { font-size: 34px; }
+  .mk2-limit__lead { font-size: 20px; }
+  .mk2-limit__text { font-size: 15px; }
+}
+
+/* ── LPO：実績の合計 ─────────────────────────────────────────────── */
+.mk2-total { text-align: center; margin: 0 auto 32px; max-width: 880px; padding: 28px 18px 24px; background: var(--c-navy); color: #fff; }
+.mk2-total__label { font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: var(--c-gold-l); }
+.mk2-total__num { margin-top: 4px !important; font-family: var(--f-en); font-size: 104px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: #fff; display: flex; align-items: baseline; justify-content: center; }
+.mk2-total__pre { font-family: var(--f-ja); font-size: 20px; letter-spacing: 0.04em; margin-right: 10px; color: rgba(255, 255, 255, 0.86); }
+.mk2-total__num small { font-family: var(--f-ja); font-size: 30px; margin-left: 6px; letter-spacing: 0; color: var(--c-gold-l); }
+.mk2-total__list { margin-top: 18px !important; display: grid; gap: 1px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.16); }
+.mk2-total__list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 14px; background: var(--c-navy); font-size: 14px; }
+.mk2-total__list strong { font-family: var(--f-en); font-size: 22px; color: var(--c-gold-l); }
+.mk2-total__list small { font-family: var(--f-ja); font-size: 12px; margin-left: 2px; }
+.mk2-total__note { margin-top: 12px !important; font-size: 12px; line-height: 1.7; color: rgba(255, 255, 255, 0.66); }
+@media (min-width: 768px) {
+  .mk2-total { padding: 40px 48px 32px; margin-bottom: 48px; }
+  .mk2-total__label { font-size: 17px; }
+  .mk2-total__num { font-size: 148px; }
+  .mk2-total__pre { font-size: 24px; }
+  .mk2-total__num small { font-size: 40px; }
+  .mk2-total__list { grid-template-columns: repeat(3, 1fr); }
+  .mk2-total__list li { flex-direction: column; align-items: center; gap: 2px; padding: 14px; }
+  .mk2-total__list strong { font-size: 28px; }
+}
+
+/* ── LPO：シミュレーションの結果（売上と利益） ───────────────────── */
+.mk2-sim__rows { margin-top: 16px !important; display: grid; gap: 8px; text-align: left; border-block: 1px solid rgba(255, 255, 255, 0.16); padding: 14px 0; }
+.mk2-sim__rows div, .mk2-sim__year div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.mk2-sim__rows dt { font-size: 13px; color: rgba(255, 255, 255, 0.78); }
+.mk2-sim__rows dt small { display: block; font-size: 11px; color: rgba(255, 255, 255, 0.55); }
+.mk2-sim__rows dd { font-size: 18px; font-weight: 700; color: #fff; white-space: nowrap; }
+.mk2-sim__num small { font-family: var(--f-ja); font-size: 20px; color: #fff; margin: 0 2px; }
+.mk2-sim__year { margin-top: 14px !important; display: grid; gap: 6px; text-align: left; font-size: 13px; color: rgba(255, 255, 255, 0.78); }
+.mk2-sim__year dd { font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; }
+.mk2-sim__year .is-profit dd { color: var(--c-gold-l); font-size: 18px; }
+@media (min-width: 900px) {
+  .mk2-sim__rows dd { font-size: 20px; }
+  .mk2-sim__year dd { font-size: 18px; }
+  .mk2-sim__year .is-profit dd { font-size: 20px; }
+}

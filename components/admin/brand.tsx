@@ -3,7 +3,7 @@
 import { createContext, useContext } from "react";
 
 /** 管理画面に出す会社名。ログイン前（会社が分からないとき）は null */
-export type AdminBrand = { name: string; initials: string } | null;
+export type AdminBrand = { name: string; initials: string; company?: string } | null;
 
 const AdminBrandContext = createContext<AdminBrand>(null);
 

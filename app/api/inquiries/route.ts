@@ -1,4 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
+// 12/06 高長建設LP（/gaikou 下部フォーム）からの問い合わせは、株式会社イレブンの顧客管理に登録する
+const LP_LEAD_COMPANY = "eleven" as const;
+const NOTIFY_ADMIN_BY_EMAIL = false;
 import { Resend } from "resend";
 import { normalizePhone } from "@/lib/utils/format";
 import { isSupabaseAdminConfigured } from "@/lib/supabase/check";
@@ -11,6 +14,7 @@ import { parseJsonOrMultipart } from "@/lib/http/parseRequestBody";
 import { uploadLeadImages } from "@/lib/storage/leadImages";
 import { checkRateLimit, getClientIp } from "@/lib/security/rateLimit";
 import { isReasonablePayload, isValidEmail } from "@/lib/security/publicForm";
+import { notifyElevenLead } from "@/lib/push/elevenLeadPush";
 
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>;
@@ -84,6 +88,7 @@ export async function POST(request: NextRequest) {
 
   // 顧客の照合・作成（名前は上書きせず、メールは未登録時のみ補完する共通ロジック）
   const customerResult = await findOrCreateCustomer(adminClient, {
+    company: LP_LEAD_COMPANY,
     name,
     phone,
     email,
@@ -120,6 +125,7 @@ export async function POST(request: NextRequest) {
   const { data: newLead, error: leadErr } = await adminClient
     .from("leads")
     .insert({
+      company: LP_LEAD_COMPANY,
       customer_id: customerId,
       status: "new",
       work_types: workTypes,
@@ -171,8 +177,8 @@ export async function POST(request: NextRequest) {
   // メール通知（失敗しても保存成功）
   await sendEmails({ name, phone: phone.trim(), email, city, workTypes, inquiryMessage, source, utmCampaign });
 
-  // プッシュ通知（失敗しても保存成功）
-  sendPushNotification({ leadId, name, city, workTypes }).catch(() => {});
+  // プッシュ通知（失敗しても保存成功）。登録先がイレブンなので、イレブンの端末に送る（12/09）
+  await notifyElevenLead({ leadId, name, city, workTypes });
 
   return NextResponse.json({ success: true, leadId });
 }
@@ -229,7 +235,8 @@ async function sendEmails(opts: {
     : null;
 
   await Promise.allSettled([
-    adminEmail && resend.emails.send({
+    // 12/06 管理者への通知メールは停止（イレブンの顧客管理で確認する運用）
+    NOTIFY_ADMIN_BY_EMAIL && adminEmail && resend.emails.send({
       from: fromEmail,
       to: adminEmail,
       subject: "【外構LP】新しいお問い合わせが入りました",
@@ -248,25 +255,4 @@ async function sendEmails(opts: {
       }
     });
   });
-}
-
-async function sendPushNotification(opts: {
-  leadId: string; name: string; city?: string; workTypes: string[];
-}) {
-  const { leadId, name, city, workTypes } = opts;
-  const namePart = name.split(/[\s　]/)[0]; // 名字のみ
-  const body = `${city ?? ""}${namePart}様から「${workTypes[0] ?? "外構工事"}」のお問い合わせが入りました。`;
-
-  await fetch(`${process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"}/api/push/send`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-cron-secret": process.env.CRON_SECRET ?? "",
-    },
-    body: JSON.stringify({
-      title: "新しい外構のお問い合わせ",
-      body,
-      url: `/admin/leads/${leadId}`,
-    }),
-  }).catch(() => {});
 }

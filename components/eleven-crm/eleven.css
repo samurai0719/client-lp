@@ -1,0 +1,47 @@
+/* 株式会社イレブンの顧客管理だけで使うスタイル（.eleven-crm の中だけに効く） */
+
+.eleven-crm {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  color: #121933;
+}
+.eleven-crm .no-scrollbar { scrollbar-width: none; }
+.eleven-crm .no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes ec-rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ec-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ec-pop { 0% { transform: scale(.9); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes ec-pulse { 0% { box-shadow: 0 0 0 0 rgba(242, 134, 43, .55); } 70% { box-shadow: 0 0 0 8px rgba(242, 134, 43, 0); } 100% { box-shadow: 0 0 0 0 rgba(242, 134, 43, 0); } }
+@keyframes ec-online { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .5); } 70% { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+.ec-rise { animation: ec-rise .26s cubic-bezier(.2, .8, .2, 1) both; }
+.ec-fade { animation: ec-fade .2s ease both; }
+.ec-pop { animation: ec-pop .32s cubic-bezier(.2, .8, .2, 1) both; }
+.ec-busy { animation: ec-pulse 1.8s ease-out infinite; }
+.ec-online { animation: ec-online 2.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ec-rise, .ec-fade, .ec-pop, .ec-busy, .ec-online { animation: none !important; }
+}
+
+/* 予定・広告・設定の画面（高長建設と共通の部品）を、イレブンの紺色に合わせる */
+.eleven-crm .bg-\[\#174f3f\] { background-color: #1E2A55; }
+.eleven-crm .hover\:bg-\[\#1f6450\]:hover { background-color: #2A3A70; }
+.eleven-crm .hover\:bg-\[\#174f3f\]:hover { background-color: #1E2A55; }
+.eleven-crm .text-\[\#174f3f\] { color: #1E2A55; }
+.eleven-crm .text-\[\#10302a\] { color: #121933; }
+.eleven-crm .text-\[\#2f7d5a\], .eleven-crm .hover\:text-\[\#2f7d5a\]:hover { color: #2F55B8; }
+.eleven-crm .border-\[\#174f3f\] { border-color: #1E2A55; }
+.eleven-crm .bg-\[\#e7f0ea\] { background-color: #EEF1F8; }
+.eleven-crm .hover\:bg-\[\#d7e6dd\]:hover { background-color: #E3E8F4; }
+.eleven-crm .bg-\[\#f8f6ef\] { background-color: #F7F8FB; }
+.eleven-crm .bg-\[\#f0ece0\], .eleven-crm .hover\:bg-\[\#f0ece0\]:hover, .eleven-crm .hover\:bg-\[\#f8f6ef\]:hover { background-color: #F1F3F8; }
+.eleven-crm .border-\[\#e7e3d8\], .eleven-crm .border-\[\#f0ece0\], .eleven-crm .divide-\[\#f0ece0\] > * + * { border-color: #E6E9F0; }
+.eleven-crm .border-\[\#dcd6c4\] { border-color: #DCE0EA; }
+.eleven-crm .focus\:border-\[\#2f7d5a\]:focus { border-color: #3A4F99; }
+.eleven-crm .text-\[\#6b7a73\], .eleven-crm .text-\[\#8a9a90\] { color: #6B7280; }
+.eleven-crm .text-\[\#3d4a45\] { color: #374151; }
+.eleven-crm .rounded-2xl.border { border-radius: 22px; }
+
+/* 設定（高長建設と共通の部品）は、イレブンでは左寄せ・幅いっぱいにそろえる */
+.eleven-crm .ec-plain > div { max-width: none; margin-left: 0; margin-right: 0; }
+.eleven-crm .ec-plain h1 { font-size: 22px; font-weight: 800; }
+.eleven-crm .ec-plain .rounded-2xl.border { border-radius: 24px; }

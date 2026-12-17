@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { unauthorizedResponse } from "@/lib/auth/adminCheck";
 import { leadBelongsTo, requireCrmAdmin } from "@/lib/crm/company";
+import { actorId, staffFromRequest } from "@/lib/crm/staff";
 
 export async function GET(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -27,7 +28,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
   const db = createAdminClient();
   if (!(await leadBelongsTo(db, id, admin.company))) return NextResponse.json({ error: "見つかりません" }, { status: 404 });
-  const { error } = await db.from("lead_notes").insert({ lead_id: id, content: content.trim(), created_by: admin.user.id });
+  const staffId = await staffFromRequest(request, db, admin.company);
+  const { error } = await db.from("lead_notes").insert({
+    lead_id: id, content: content.trim(), created_by: actorId(admin.user), ...(staffId ? { staff_id: staffId } : {}),
+  });
   if (error) return NextResponse.json({ error: "追加に失敗しました" }, { status: 500 });
   return NextResponse.json({ success: true });
 }

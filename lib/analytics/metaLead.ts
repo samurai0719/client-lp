@@ -9,7 +9,8 @@
 // ・eventID には送信ペイロードと同じ eventId を渡す。将来 CAPI（サーバー側送信）を
 //   併用する場合、同じ event_id を使えば Meta 側で重複除外される。
 
-const META_PIXEL_IDS = ["818193851340214", "533491373010800"] as const;
+// 12/06 高長建設の外構LP・診断に追加した 2600983333704143（TakanagaLpExtraPixel）にも Lead を送る
+const META_PIXEL_IDS = ["818193851340214", "533491373010800", "2600983333704143"] as const;
 
 type FbqFn = (...args: unknown[]) => void;
 

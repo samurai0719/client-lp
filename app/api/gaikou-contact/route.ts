@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+// 12/06 高長建設LPからの問い合わせは、高長建設ではなく株式会社イレブンの顧客管理に登録する
+const LP_LEAD_COMPANY = "eleven" as const;
+const NOTIFY_ADMIN_BY_EMAIL = false;
 import { Resend } from "resend";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseAdminConfigured } from "@/lib/supabase/check";
@@ -20,6 +23,7 @@ import {
 } from "@/data/gaikou/diagnosisQuestions";
 import { parseJsonOrMultipart } from "@/lib/http/parseRequestBody";
 import { uploadLeadImages } from "@/lib/storage/leadImages";
+import { notifyElevenLead } from "@/lib/push/elevenLeadPush";
 
 // 診断の回答IDを管理画面用の日本語ラベルへ変換する
 // （旧実装は "within-1y" 等の生IDのまま保存され、管理画面で読めなかった）
@@ -150,6 +154,7 @@ export async function POST(req: Request) {
 
       // 顧客の照合・作成（名前は上書きしない共通ロジック。正規化も統一）
       const customerResult = await findOrCreateCustomer(db, {
+        company: LP_LEAD_COMPANY,
         name: contact.name,
         phone: contact.phone,
         email: contact.email,
@@ -207,6 +212,7 @@ export async function POST(req: Request) {
         const { data: lead, error: leadErr } = await db
           .from("leads")
           .insert({
+            company: LP_LEAD_COMPANY,
             customer_id: customer.id,
             status: "new",
             work_types: uniqueTypes,
@@ -240,14 +246,16 @@ export async function POST(req: Request) {
               console.error("[gaikou-contact] image upload failed:", err)
             );
           }
+          await notifyElevenLead({ leadId: lead.id, name: contact.name, city: answers.municipality, workTypes: uniqueTypes });
         }
       }
     }
 
     // 管理者への通知メール（info.ryuya@gmail.com 等へ顧客情報を送信）
     // 二重送信の場合は上で早期 return 済みなのでここには来ない
+    // 12/06 通知メールは停止（イレブンの顧客管理で確認する運用）
     const apiKey = process.env.RESEND_API_KEY;
-    if (apiKey) {
+    if (NOTIFY_ADMIN_BY_EMAIL && apiKey) {
       const now = new Date().toLocaleString("ja-JP", {
         timeZone: "Asia/Tokyo",
         year: "numeric",

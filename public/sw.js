@@ -86,7 +86,7 @@ self.addEventListener("fetch", (event) => {
 self.addEventListener("push", (event) => {
   if (!event.data) return;
 
-  let payload = { title: "高長建設", body: "", url: "/admin" };
+  let payload = { title: "顧客管理", body: "", url: "/admin" };
   try {
     payload = { ...payload, ...event.data.json() };
   } catch {

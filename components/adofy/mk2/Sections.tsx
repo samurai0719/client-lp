@@ -40,9 +40,13 @@ function Head({ en, title, lead, center = false, dark = false, id }: {
   );
 }
 
-export function Cta({ label = CTA_LABEL, size = "lg", href = CTA_HREF }: { label?: string; size?: "lg" | "sm"; href?: string }) {
+export const AREA_CTA_LABEL = "自社のエリアの空き状況を確認する";
+
+export function Cta({ label = CTA_LABEL, size = "lg", href = CTA_HREF, variant = "primary" }: {
+  label?: string; size?: "lg" | "sm"; href?: string; variant?: "primary" | "area";
+}) {
   return (
-    <a href={href} className={`mk2-cta mk2-cta--${size}`}>
+    <a href={href} className={`mk2-cta mk2-cta--${size}${variant === "area" ? " mk2-cta--area" : ""}`}>
       <span>{label}</span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
         <path d="M5 12h13M12 5l7 7-7 7" />
@@ -55,18 +59,19 @@ export function Cta({ label = CTA_LABEL, size = "lg", href = CTA_HREF }: { label
 function Urgency({ dark = false }: { dark?: boolean }) {
   return (
     <p className={`mk2-urgency${dark ? " is-dark" : ""}`}>
-      <span className="mk-ph">大変人気のサービスのため、</span>
-      <span className="mk-ph"><strong>各都道府県一社のみ</strong>の</span>
-      <span className="mk-ph">ご契約とさせていただきます。</span>
+      <span className="mk-ph"><strong>各都道府県・各業種 限定1社。</strong></span>
+      <span className="mk-ph">同じ地域・同じ業種の</span>
+      <span className="mk-ph">競合企業とは契約いたしません。</span>
     </p>
   );
 }
 
-function CtaBlock({ dark = false }: { dark?: boolean }) {
+function CtaBlock({ dark = false, urgency = true }: { dark?: boolean; urgency?: boolean }) {
   return (
     <div className="mk2-ctablock">
-      <Urgency dark={dark} />
+      {urgency ? <Urgency dark={dark} /> : null}
       <Cta />
+      <Cta variant="area" label={AREA_CTA_LABEL} />
       <p className={`mk2-ctablock__note${dark ? " is-dark" : ""}`}>
         <span className="mk-ph">月額固定費0円・</span>
         <span className="mk-ph">工事成約手数料0円</span>
@@ -78,21 +83,51 @@ function CtaBlock({ dark = false }: { dark?: boolean }) {
 /* ── 01 ファーストビュー直下のCTA ───────────────────────────────────── */
 export function HeroCta() {
   return (
-    <section className="mk2-herocta" aria-label="無料相談">
+    <section className="mk2-herocta" aria-label="1社限定と無料相談">
       <div className="mk2-wrap">
-        <CtaBlock />
+        <Rv className="mk2-limit">
+          <p className="mk2-limit__nation"><span>全国47都道府県対応</span></p>
+          <p className="mk2-limit__main">
+            <span className="mk2-limit__pre">
+              <span className="mk-ph">各都道府県・</span><span className="mk-ph">各業種</span>
+            </span>
+            <span className="mk2-limit__num">限定<strong>1</strong><span>社</span></span>
+          </p>
+          <p className="mk2-limit__lead">
+            <span className="mk-ph">御社の競合ではなく、</span><span className="mk-ph">御社のために集客します。</span>
+          </p>
+          <p className="mk2-limit__text">
+            <span className="mk-ph">同じ地域・同じ業種の</span><span className="mk-ph">競合企業とは</span><span className="mk-ph">契約いたしません。</span>
+          </p>
+        </Rv>
+        <CtaBlock urgency={false} />
       </div>
     </section>
   );
 }
 
 /* ── 02 集客実績 ───────────────────────────────────────────────────── */
+const TOTAL_BREAKDOWN = [
+  { name: "Gペイント様", count: 26 },
+  { name: "高長建設様", count: 22 },
+  { name: "株式会社イレブン様", count: 27 },
+];
 export function CaseStudies() {
   return (
     <section id="cases" className="mk2-sec mk2-sec--gray" aria-labelledby="mk2-cases-h">
       <div className="mk2-wrap">
         <Head en="CASE STUDIES" title="数字で証明する、私たちの集客力。" id="mk2-cases-h" center
           lead={<Phrases text="外構・エクステリアから|外壁塗装まで。|建設業に特化した|マーケティング支援の実績です。" />} />
+        <Rv className="mk2-total">
+          <p className="mk2-total__label">3社の月間集客実績</p>
+          <p className="mk2-total__num"><span className="mk2-total__pre">合計</span>75<small>件</small></p>
+          <ul className="mk2-total__list" aria-label="内訳">
+            {TOTAL_BREAKDOWN.map((b) => (
+              <li key={b.name}><span>{b.name}</span><strong>{b.count}<small>件</small></strong></li>
+            ))}
+          </ul>
+          <p className="mk2-total__note">※ 各社それぞれの1カ月間の問い合わせ件数を合計した数字です（同じ月の実績ではありません）。</p>
+        </Rv>
         <div className="mk2-cases">
           {STORY_CASES.map((c, i) => <CaseRow key={c.company} item={c} index={i} />)}
         </div>
@@ -273,7 +308,8 @@ export function Services() {
     <section id="service" className="mk2-sec mk2-sec--gray" aria-labelledby="mk2-service-h">
       <div className="mk2-wrap">
         <Head en="SERVICE" center id="mk2-service-h"
-          title={<><span className="mk-ph">集客から受注まで、</span><span className="mk-ph">一貫して支援します。</span></>} />
+          title={<><span className="mk-ph">集客の仕組みづくりを、</span><span className="mk-ph">一貫して支援します。</span></>}
+          lead={<Phrases text="戦略・広告・専用ページ・顧客管理まで。|商談・契約・施工は|御社で行っていただきます。" />} />
         <div className="mk2-services">
           <Rv className="mk2-services__photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -295,35 +331,80 @@ export function Services() {
 }
 
 /* ── 07 売上拡大シミュレーション（入力して試算する） ─────────────── */
+/** 試算の条件：問い合わせ1件あたりの集客費用（円） */
+const COST_PER_LEAD_YEN = 20000;
+
+/** 万円単位の数値を「2億2,680万円」のような表記にする */
+export function formatMan(man: number): string {
+  const sign = man < 0 ? "−" : "";
+  const v = Math.round(Math.abs(man));
+  const oku = Math.floor(v / 10000);
+  const rest = v % 10000;
+  if (oku === 0) return `${sign}${rest.toLocaleString("ja-JP")}万円`;
+  return `${sign}${oku}億${rest ? `${rest.toLocaleString("ja-JP")}万` : ""}円`;
+}
+
+/** 大きく出す金額：数値と単位を分ける（例：2億2,680 / 万円） */
+function BigMan({ man }: { man: number }) {
+  const sign = man < 0 ? "−" : "";
+  const v = Math.round(Math.abs(man));
+  const oku = Math.floor(v / 10000);
+  const rest = v % 10000;
+  if (oku === 0) return <>{sign}{rest.toLocaleString("ja-JP")}<small>万円</small></>;
+  return (
+    <>
+      {sign}{oku}<small>億</small>
+      {rest ? <>{rest.toLocaleString("ja-JP")}<small>万円</small></> : <small>円</small>}
+    </>
+  );
+}
+
 export function Simulation() {
   const [leads, setLeads] = useState(30);
   const [rate, setRate] = useState(30);
   const [price, setPrice] = useState(210);
+  const [margin, setMargin] = useState(30);
   const orders = Math.round(leads * (rate / 100) * 10) / 10;
-  const sales = Math.round(orders * price);
+  const sales = orders * price; // 万円
+  const cost = (leads * COST_PER_LEAD_YEN) / 10000; // 万円
+  const profit = sales * (margin / 100) - cost; // 万円
   return (
     <section id="simulation" className="mk2-sec" aria-labelledby="mk2-sim-h">
       <div className="mk2-wrap">
         <Head en="SIMULATION" center id="mk2-sim-h"
-          title={<><span className="mk-ph">新規の問い合わせで、</span><span className="mk-ph">売上はどれだけ変わるか。</span></>}
+          title={<><span className="mk-ph">新規の問い合わせで、</span><span className="mk-ph">売上と利益は</span><span className="mk-ph">どれだけ変わるか。</span></>}
           lead={<Phrases text="数字を動かして、|御社の場合を|試算してみてください。" />} />
         <Rv className="mk2-sim">
           <div className="mk2-sim__inputs">
             <SimInput label="月間の新規問い合わせ" unit="件" value={leads} min={1} max={60} step={1} onChange={setLeads} />
             <SimInput label="成約率" unit="%" value={rate} min={5} max={60} step={1} onChange={setRate} />
             <SimInput label="平均の工事単価" unit="万円" value={price} min={10} max={500} step={5} onChange={setPrice} />
+            <SimInput label="工事の粗利率" unit="%" value={margin} min={5} max={60} step={1} onChange={setMargin} />
           </div>
           <div className="mk2-sim__result" aria-live="polite">
             <p className="mk2-sim__formula">
-              {leads}件 × {rate}% ＝ 月{orders}件の受注
+              <span className="mk-ph">{leads}件 × {rate}% ＝</span> <span className="mk-ph">月{orders}件の受注</span>
             </p>
-            <p className="mk2-sim__label">月間の売上増加（試算）</p>
-            <p className="mk2-sim__num">{sales.toLocaleString("ja-JP")}<small>万円</small></p>
-            <p className="mk2-sim__year">年間に換算すると <strong>{(sales * 12).toLocaleString("ja-JP")}万円</strong></p>
+            <dl className="mk2-sim__rows">
+              <div>
+                <dt>月間の売上増加</dt>
+                <dd>{formatMan(sales)}</dd>
+              </div>
+              <div>
+                <dt>月間の集客費用<small>（1件{COST_PER_LEAD_YEN.toLocaleString("ja-JP")}円 × {leads}件）</small></dt>
+                <dd>−{formatMan(cost)}</dd>
+              </div>
+            </dl>
+            <p className="mk2-sim__label">集客費用を差し引いた想定粗利（月間）</p>
+            <p className="mk2-sim__num"><BigMan man={profit} /></p>
+            <dl className="mk2-sim__year">
+              <div><dt>年間の売上増加</dt><dd>{formatMan(sales * 12)}</dd></div>
+              <div className="is-profit"><dt>年間の想定粗利</dt><dd>{formatMan(profit * 12)}</dd></div>
+            </dl>
           </div>
         </Rv>
         <p className="mk2-sim__note">
-          ※ 入力した数値による単純な計算です。実際の問い合わせ件数・成約率・売上を保証するものではありません。
+          ※ 入力した数値による単純な計算です。集客費用は問い合わせ1件{COST_PER_LEAD_YEN.toLocaleString("ja-JP")}円として試算しています（実際の単価・初期費用は無料相談でご案内します）。実際の問い合わせ件数・成約率・売上・利益を保証するものではありません。
         </p>
       </div>
     </section>
@@ -360,6 +441,9 @@ export function Exclusive() {
             そのためadofyでは、<strong>各都道府県・各業種につき1社のみ</strong>とご契約しています。
             御社の地域・業種がすでに埋まっている場合はお受けできませんので、まずは空き状況をご確認ください。
           </p>
+          <div className="mk2-excl__cta">
+            <Cta variant="area" label={AREA_CTA_LABEL} />
+          </div>
         </Rv>
       </div>
     </section>
@@ -368,26 +452,35 @@ export function Exclusive() {
 
 /* ── 09 料金 ───────────────────────────────────────────────────────── */
 const PRICES = [
-  { label: "月額固定費", value: "0", unit: "円", text: "毎月の固定費はかかりません。" },
-  { label: "工事成約手数料", value: "0", unit: "円", text: "工事が成約しても手数料はいただきません。" },
-  { label: "初回のご相談", value: "無料", unit: "", text: "集客の現状と、地域・業種の空き状況を確認します。" },
+  { label: "月額固定費", value: "0", unit: "円", text: "毎月の固定費は|かかりません。" },
+  { label: "工事成約手数料", value: "0", unit: "円", text: "工事が成約しても、|手数料は|いただきません。" },
+  { label: "料金の仕組み", value: "問い合わせ", unit: "成果報酬型", text: "お支払いは、|届いた問い合わせの|件数に応じて|発生します。" },
+  { label: "広告費", value: "込み", unit: "", text: "広告費は|料金に含まれています。|別途ご用意いただく|必要はありません。" },
 ];
 
 export function Pricing() {
   return (
     <section id="pricing" className="mk2-sec mk2-sec--gray" aria-labelledby="mk2-price-h">
       <div className="mk2-wrap">
-        <Head en="PRICE" center id="mk2-price-h" title={<><span className="mk-ph">固定費も、</span><span className="mk-ph">成約手数料も0円。</span></>} />
+        <Head en="PRICE" center id="mk2-price-h"
+          title={<><span className="mk-ph">固定費0円・</span><span className="mk-ph">成約手数料0円の</span><span className="mk-ph">成果報酬型。</span></>}
+          lead={<Phrases text="問い合わせが届いた分だけの|お支払いです。|広告費も料金に含まれます。" />} />
         <div className="mk2-prices">
           {PRICES.map((p, i) => (
-            <Rv key={p.label} delay={i * 80} className="mk2-price">
+            <Rv key={p.label} delay={i * 70} className={`mk2-price${p.unit === "円" ? "" : " is-text"}`}>
               <p className="mk2-price__label">{p.label}</p>
-              <p className="mk2-price__num">{p.value}{p.unit ? <small>{p.unit}</small> : null}</p>
-              <p className="mk2-price__text">{p.text}</p>
+              <p className="mk2-price__num">
+                {p.value}
+                {p.unit ? <small>{p.unit}</small> : null}
+              </p>
+              <p className="mk2-price__text"><Phrases text={p.text} /></p>
             </Rv>
           ))}
         </div>
-        <p className="mk2-price__note">※ 広告費の扱いなど、ご契約の詳しい条件は無料相談でご説明します。</p>
+        <div className="mk2-price__notes">
+          <p><strong>※ 初期費用が別途かかります。</strong></p>
+          <p>※ 初期費用と問い合わせ1件あたりの単価は、無料相談で御社の地域・業種をうかがったうえでご案内します。</p>
+        </div>
       </div>
     </section>
   );
@@ -426,7 +519,7 @@ const FAQ = [
   { q: "どのような業種に対応していますか？", a: "外構・エクステリア、外壁塗装をはじめとした建設業の会社を支援しています。御社の業種で支援できるかは、無料相談でお答えします。" },
   { q: "「1社限定」とはどういうことですか？", a: "同じ都道府県・同じ業種では、1社のみとご契約しています。すでにご契約がある地域・業種ではお受けできません。" },
   { q: "ホームページが無くても始められますか？", a: "はい。広告から問い合わせを受けるための専用ページ（LP）を制作して始められます。" },
-  { q: "広告費はかかりますか？", a: "広告費の扱いを含め、ご契約の詳しい条件は無料相談で御社の状況をうかがったうえでご説明します。" },
+  { q: "広告費はかかりますか？", a: "広告費は料金に含まれています。料金は月額固定費0円・工事成約手数料0円の問い合わせ成果報酬型です。初期費用は別途かかります。初期費用と問い合わせ1件あたりの単価は、無料相談でご案内します。" },
   { q: "相談だけでも大丈夫ですか？", a: "はい、ご相談は無料です。現在の集客状況と、地域・業種の空き状況の確認だけでもお気軽にどうぞ。" },
 ];
 

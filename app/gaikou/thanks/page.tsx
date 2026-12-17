@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Phone } from "lucide-react";
 import TakanagaMetaPixel from "@/components/analytics/TakanagaMetaPixel";
+import TakanagaLpExtraPixel from "@/components/analytics/TakanagaLpExtraPixel";
 import LpInsightTracker from "@/components/analytics/LpInsightTracker";
 import LpInsightConversion from "@/components/analytics/LpInsightConversion";
 import PhoneCallNotice from "@/components/gaikou/PhoneCallNotice";
@@ -18,6 +19,7 @@ export default function GaikouThanksPage() {
   return (
     <div className="min-h-screen bg-[#fdfbf6] flex items-center justify-center px-4 py-16">
       <TakanagaMetaPixel />
+      <TakanagaLpExtraPixel />
       {/* LP Insight: ヒートマップ計測 + このLP経由のCV送信 */}
       <LpInsightTracker />
       <LpInsightConversion name="lead" value={1} />
