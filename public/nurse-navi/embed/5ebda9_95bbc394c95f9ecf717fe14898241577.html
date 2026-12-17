@@ -1,0 +1,47 @@
+<iframe
+  id="box25-iframe"
+  frameborder="0"
+  width="100%"
+  height="100%"
+  srcdoc='
+    <!DOCTYPE html>
+    <html lang="ja">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <style>
+        html, body {
+          margin: 0;
+          padding: 0;
+          height: 100%;
+          box-sizing: border-box;
+        }
+        .box25 {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          background: #fff0cd;
+          box-shadow: 0 0 0 5px #fff0cd;
+          border: dashed 2px white;
+          overflow: hidden; /* 内側に収める */
+        }
+        .box25::after {
+          position: absolute;
+          content: "";
+          top: 0;      /* -7px → 0 に */
+          right: 0;    /* -7px → 0 に */
+          border-width: 0 15px 15px 0;
+          border-style: solid;
+          /* 三角形の白い部分は transparent に */
+          border-color: #ffdb88 transparent #ffdb88 transparent;
+          box-shadow: -1px 1px 1px rgba(0, 0, 0, 0.15);
+        }
+      </style>
+    </head>
+    <body>
+      <div class="box25"></div>
+    </body>
+    </html>
+  '
+  style="width:100%; height:100%;"
+></iframe>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<style>
+  /* ── デザイン変えていません ───────────────── */
+  :root{
+    --main:#0069d1;
+    --grad:linear-gradient(90deg,#00a0ff 0%,#6ec6ff 100%);
+    --accent:#CDCDE9;
+    --br:14px;
+    --shadow:0 4px 10px rgba(0,0,0,.06);
+  }
+
+  /* ▼ 追加：iframe 内側に余白を作る ▼ */
+  html,body{
+    height:100%;
+    margin:0;
+    padding-top:12px;   /* ← ラベルのはみ出し分だけ上に余裕を確保 */
+    box-sizing:border-box;
+    overflow:hidden;    /* スクロールバーが出ないように */
+    font-family:"Noto Sans JP",sans-serif;
+  }
+
+  .point{
+    border:2px solid var(--main);
+    border-radius:10px;
+    background:#F7FBFF;
+    position:relative;
+    background-image:linear-gradient(
+      135deg,
+      transparent 93%,
+      var(--accent) 93%,
+      var(--accent) 100%
+    );
+    width:100%;
+    height:calc(100% - 12px); /* 上で確保した余白ぶんだけ縮める */
+    box-sizing:border-box;
+    padding:1rem;            /* 内側ゆとり（上下左右）*/
+  }
+
+  .label-tag{
+    position:absolute;
+    top:-12px;                /* 重ね効果はそのまま */
+    left:20px;
+    background:#ffd900;
+    padding:2px 8px;
+    border-radius:6px;
+    font-size:.8rem;
+    font-weight:700;
+  }
+</style>
+</head>
+
+<body>
+  <div class="point">
+    <span class="label-tag">当サイトの解説</span>
+    <!-- ★ ここに好きな要素を追記してください ★ -->
+  </div>
+</body>
+</html>
