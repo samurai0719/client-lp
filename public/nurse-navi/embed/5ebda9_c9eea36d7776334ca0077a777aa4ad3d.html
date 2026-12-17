@@ -1,0 +1,43 @@
+<iframe
+  id="responsive-iframe"
+  frameborder="0"
+  width="100%"
+  height="100%"
+  srcdoc='
+    <!DOCTYPE html>
+    <html lang="ja">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <style>
+        body {
+          margin: 0;
+          box-sizing: border-box;
+        }
+        /* １本目のライン */
+        .decorative {
+          position: relative;
+          width: 100%;
+          padding: 10px 0;                 /* 高さはお好みで調整 */
+          border-bottom: solid 3px skyblue;
+        }
+        /* ２本目のライン */
+        .decorative::after {
+          content: "";
+          position: absolute;
+          bottom: -3px;                    /* １本目のラインの下に重ねる */
+          left: 50%;
+          transform: translateX(-50%);
+          display: block;
+          border-bottom: solid 3px #ffc778;
+          width: 30%;                      /* 親 div 幅の 30% */
+        }
+      </style>
+    </head>
+    <body>
+      <div class="decorative"></div>
+    </body>
+    </html>
+  '
+  style="height:300px;"  /* ここは「100%」や任意の高さに調整OK */
+></iframe>
